@@ -36,342 +36,109 @@
     font-size: 14px;
   }
   
-  /* ===== PANTALLA DE LOGIN ===== */
+  /* ===== LOGIN ===== */
   .login-screen {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
     background: linear-gradient(135deg, var(--verde-oscuro) 0%, var(--verde-principal) 50%, var(--verde-claro) 100%);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-    overflow: hidden;
+    display: flex; justify-content: center; align-items: center;
+    z-index: 9999; overflow: hidden;
   }
   .login-screen::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
     background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a96e' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   }
   .login-screen.oculto { display: none; }
   
   .login-box {
-    background: white;
-    padding: 50px 45px;
-    border-radius: 16px;
-    box-shadow: 0 25px 80px rgba(0,0,0,0.5);
-    width: 90%;
-    max-width: 440px;
-    text-align: center;
-    position: relative;
-    z-index: 1;
-    border-top: 6px solid var(--dorado);
+    background: white; padding: 50px 45px; border-radius: 16px;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.5); width: 90%; max-width: 440px;
+    text-align: center; position: relative; z-index: 1; border-top: 6px solid var(--dorado);
   }
   .login-logo {
     width: 100px; height: 100px;
     background: linear-gradient(135deg, var(--dorado), var(--dorado-oscuro));
-    border-radius: 50%;
-    margin: 0 auto 20px;
+    border-radius: 50%; margin: 0 auto 20px;
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 8px 25px rgba(201, 169, 110, 0.4);
-    border: 4px solid var(--dorado-claro);
+    box-shadow: 0 8px 25px rgba(201, 169, 110, 0.4); border: 4px solid var(--dorado-claro);
   }
   .login-logo .letra {
-    font-family: 'Playfair Display', serif;
-    font-size: 52px;
-    font-weight: 900;
-    color: white;
+    font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 900; color: white;
   }
-  .login-box h1 {
-    font-family: 'Playfair Display', serif;
-    color: var(--verde-principal);
-    font-size: 26px;
-    margin-bottom: 5px;
-  }
+  .login-box h1 { font-family: 'Playfair Display', serif; color: var(--verde-principal); font-size: 26px; margin-bottom: 5px; }
   .login-box h1 .maracuya { color: var(--dorado-oscuro); }
-  .login-box .empresa-sub {
-    font-size: 11px;
-    letter-spacing: 4px;
-    color: var(--dorado-oscuro);
-    text-transform: uppercase;
-    margin-bottom: 30px;
-    font-weight: 500;
-  }
-  .login-box .titulo-login {
-    font-size: 13px;
-    color: var(--gris-texto);
-    margin-bottom: 25px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid var(--gris-medio);
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-weight: 600;
-  }
-  .login-field {
-    margin-bottom: 18px;
-    text-align: left;
-  }
-  .login-field label {
-    display: block;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--verde-principal);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 6px;
-  }
-  .login-field input {
-    width: 100%;
-    padding: 13px 15px;
-    border: 2px solid var(--gris-medio);
-    border-radius: 8px;
-    font-size: 15px;
-    font-family: 'Inter', sans-serif;
-    transition: all 0.2s;
-  }
-  .login-field input:focus {
-    outline: none;
-    border-color: var(--dorado);
-    box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.15);
-  }
-  .login-btn {
-    width: 100%;
-    padding: 15px;
-    background: linear-gradient(135deg, var(--verde-principal), var(--verde-claro));
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: 600;
-    font-family: 'Inter', sans-serif;
-    cursor: pointer;
-    margin-top: 10px;
-    transition: all 0.2s;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-  .login-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(26, 77, 58, 0.4);
-  }
-  .login-error {
-    background: #fdecea;
-    color: var(--rojo);
-    padding: 12px;
-    border-radius: 8px;
-    margin-top: 15px;
-    font-size: 13px;
-    display: none;
-    border-left: 4px solid var(--rojo);
-  }
+  .login-box .empresa-sub { font-size: 11px; letter-spacing: 4px; color: var(--dorado-oscuro); text-transform: uppercase; margin-bottom: 30px; font-weight: 500; }
+  .login-box .titulo-login { font-size: 13px; color: var(--gris-texto); margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid var(--gris-medio); text-transform: uppercase; letter-spacing: 2px; font-weight: 600; }
+  .login-field { margin-bottom: 18px; text-align: left; }
+  .login-field label { display: block; font-size: 11px; font-weight: 600; color: var(--verde-principal); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .login-field input { width: 100%; padding: 13px 15px; border: 2px solid var(--gris-medio); border-radius: 8px; font-size: 15px; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+  .login-field input:focus { outline: none; border-color: var(--dorado); box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.15); }
+  .login-btn { width: 100%; padding: 15px; background: linear-gradient(135deg, var(--verde-principal), var(--verde-claro)); color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; font-family: 'Inter', sans-serif; cursor: pointer; margin-top: 10px; transition: all 0.2s; letter-spacing: 1px; text-transform: uppercase; }
+  .login-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(26, 77, 58, 0.4); }
+  .login-error { background: #fdecea; color: var(--rojo); padding: 12px; border-radius: 8px; margin-top: 15px; font-size: 13px; display: none; border-left: 4px solid var(--rojo); }
   .login-error.visible { display: block; animation: shake 0.4s; }
-  @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-8px); }
-    75% { transform: translateX(8px); }
-  }
-  .login-footer {
-    margin-top: 25px;
-    font-size: 11px;
-    color: #95a5a6;
-    letter-spacing: 1px;
-  }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+  .login-footer { margin-top: 25px; font-size: 11px; color: #95a5a6; letter-spacing: 1px; }
   
-  /* ===== CONTENEDOR PRINCIPAL ===== */
-  .container { 
-    max-width: 1600px; 
-    margin: 20px auto; 
-    background: white; 
-    border-radius: 12px; 
-    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
-    overflow: hidden;
-  }
+  /* ===== CONTENEDOR ===== */
+  .container { max-width: 1600px; margin: 20px auto; background: white; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); overflow: hidden; }
   
   /* ===== HEADER ===== */
   .header { 
     background: linear-gradient(135deg, var(--verde-oscuro) 0%, var(--verde-principal) 50%, var(--verde-claro) 100%); 
-    color: white; 
-    padding: 30px 40px; 
-    display: flex; 
-    align-items: center; 
-    gap: 25px;
-    position: relative;
-    border-bottom: 4px solid var(--dorado);
+    color: white; padding: 30px 40px; display: flex; align-items: center; gap: 25px;
+    position: relative; border-bottom: 4px solid var(--dorado);
   }
   .header::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a96e' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    opacity: 0.3;
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a96e' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); opacity: 0.3;
   }
-  
   .logo-container {
-    width: 100px; height: 100px;
-    background: var(--dorado);
-    border-radius: 12px;
-    display: flex; align-items: center; justify-content: center;
-    overflow: hidden; flex-shrink: 0;
-    cursor: pointer; position: relative;
-    border: 3px solid var(--dorado-claro);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-    z-index: 1;
+    width: 100px; height: 100px; background: var(--dorado); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
+    cursor: pointer; position: relative; border: 3px solid var(--dorado-claro);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3); z-index: 1;
   }
   .logo-container img { width: 100%; height: 100%; object-fit: cover; }
-  .logo-placeholder { 
-    color: white; 
-    font-size: 44px; 
-    font-weight: 900; 
-    font-family: 'Playfair Display', serif;
-  }
-  .logo-upload {
-    position: absolute; bottom: 0; left: 0; right: 0;
-    background: rgba(0,0,0,0.85); color: white;
-    font-size: 10px; text-align: center; padding: 5px;
-    opacity: 0; transition: opacity 0.3s;
-    font-weight: 500;
-  }
+  .logo-placeholder { color: white; font-size: 44px; font-weight: 900; font-family: 'Playfair Display', serif; }
+  .logo-upload { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.85); color: white; font-size: 10px; text-align: center; padding: 5px; opacity: 0; transition: opacity 0.3s; font-weight: 500; }
   .logo-container:hover .logo-upload { opacity: 1; }
-  
   .header-text { z-index: 1; flex: 1; }
-  .header-text .empresa {
-    font-size: 11px; 
-    letter-spacing: 6px; 
-    color: var(--dorado-claro);
-    font-weight: 500;
-    text-transform: uppercase;
-    margin-bottom: 5px;
-  }
-  .header-text h1 { 
-    font-family: 'Playfair Display', serif;
-    font-size: 36px; 
-    font-weight: 900; 
-    letter-spacing: 1px;
-    margin-bottom: 5px;
-    text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
-  }
+  .header-text .empresa { font-size: 11px; letter-spacing: 6px; color: var(--dorado-claro); font-weight: 500; text-transform: uppercase; margin-bottom: 5px; }
+  .header-text h1 { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; letter-spacing: 1px; margin-bottom: 5px; text-shadow: 2px 2px 8px rgba(0,0,0,0.4); }
   .header-text h1 .maracuya { color: var(--dorado-claro); }
-  .header-text .subtitulo { 
-    font-size: 14px; 
-    letter-spacing: 5px; 
-    color: var(--dorado-claro);
-    font-weight: 300;
-    text-transform: uppercase;
-  }
-  .header-text .sistema { 
-    font-size: 12px; 
-    margin-top: 10px; 
-    opacity: 0.9;
-    border-top: 1px solid rgba(232, 213, 163, 0.3);
-    padding-top: 8px;
-    font-weight: 300;
-  }
-  
-  .header-info {
-    z-index: 1;
-    text-align: right;
-    background: rgba(0,0,0,0.2);
-    padding: 12px 18px;
-    border-radius: 8px;
-    border: 1px solid rgba(232, 213, 163, 0.2);
-  }
+  .header-text .subtitulo { font-size: 14px; letter-spacing: 5px; color: var(--dorado-claro); font-weight: 300; text-transform: uppercase; }
+  .header-text .sistema { font-size: 12px; margin-top: 10px; opacity: 0.9; border-top: 1px solid rgba(232, 213, 163, 0.3); padding-top: 8px; font-weight: 300; }
+  .header-info { z-index: 1; text-align: right; background: rgba(0,0,0,0.2); padding: 12px 18px; border-radius: 8px; border: 1px solid rgba(232, 213, 163, 0.2); }
   .header-info .fecha { font-size: 12px; color: var(--dorado-claro); margin-bottom: 4px; }
   .header-info .hora { font-size: 22px; font-weight: 700; }
-  .header-info .usuario { 
-    font-size: 11px; 
-    color: var(--dorado-claro); 
-    margin-top: 6px;
-    padding-top: 6px;
-    border-top: 1px solid rgba(232, 213, 163, 0.2);
-  }
-  
-  .btn-cerrar-sesion {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    z-index: 2;
-    background: rgba(192, 57, 43, 0.9);
-    padding: 8px 14px;
-    font-size: 12px;
-  }
+  .header-info .usuario { font-size: 11px; color: var(--dorado-claro); margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(232, 213, 163, 0.2); }
+  .btn-cerrar-sesion { position: absolute; top: 15px; right: 15px; z-index: 2; background: rgba(192, 57, 43, 0.9); padding: 8px 14px; font-size: 12px; }
   .btn-cerrar-sesion:hover { background: var(--rojo-claro); }
   
   /* ===== SECCIONES ===== */
   .seccion { padding: 30px 40px; border-bottom: 1px solid var(--gris-medio); }
   .seccion:last-child { border-bottom: none; }
-  
   .titulo-seccion { 
-    font-family: 'Playfair Display', serif;
-    color: var(--verde-principal); 
-    font-size: 24px;
-    font-weight: 700;
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding-bottom: 12px;
-    border-bottom: 2px solid var(--dorado);
+    font-family: 'Playfair Display', serif; color: var(--verde-principal); font-size: 24px; font-weight: 700;
+    margin-bottom: 20px; display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 2px solid var(--dorado);
   }
-  .titulo-seccion .icono {
-    background: var(--verde-principal);
-    color: var(--dorado-claro);
-    width: 36px; height: 36px;
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 18px;
-  }
-  
+  .titulo-seccion .icono { background: var(--verde-principal); color: var(--dorado-claro); width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
   .subtitulo { font-size: 13px; color: var(--gris-texto); margin-bottom: 15px; font-weight: 400; }
   
   /* ===== SELECTOR DE DÍA ===== */
-  .selector-dia { 
-    background: linear-gradient(135deg, var(--crema), white);
-    padding: 20px 25px; 
-    border-radius: 10px; 
-    display: flex; 
-    gap: 12px; 
-    align-items: center; 
-    flex-wrap: wrap;
-    border: 1px solid var(--dorado-claro);
-    box-shadow: 0 2px 8px rgba(201, 169, 110, 0.1);
-  }
+  .selector-dia { background: linear-gradient(135deg, var(--crema), white); padding: 20px 25px; border-radius: 10px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; border: 1px solid var(--dorado-claro); box-shadow: 0 2px 8px rgba(201, 169, 110, 0.1); }
   .selector-dia label { font-weight: 600; color: var(--verde-principal); font-size: 14px; }
   .selector-dia input { padding: 10px 14px; border: 1px solid var(--gris-medio); border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 14px; }
   .selector-dia input:focus { outline: none; border-color: var(--dorado); box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.2); }
   
-  .modo-edicion-banner {
-    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
-    border: 2px solid var(--naranja);
-    border-radius: 10px;
-    padding: 15px 20px;
-    margin-bottom: 20px;
-    display: none;
-    align-items: center;
-    gap: 15px;
-  }
+  .modo-edicion-banner { background: linear-gradient(135deg, #fff3cd, #ffeaa7); border: 2px solid var(--naranja); border-radius: 10px; padding: 15px 20px; margin-bottom: 20px; display: none; align-items: center; gap: 15px; }
   .modo-edicion-banner.activo { display: flex; }
   .modo-edicion-banner .icono-alerta { font-size: 28px; }
   .modo-edicion-banner .texto { flex: 1; }
   .modo-edicion-banner .texto strong { color: var(--naranja); display: block; margin-bottom: 3px; }
-  .modo-edicion-banner .texto small { color: var(--gris-texto); }
   
   /* ===== BOTONES ===== */
-  button { 
-    background: var(--verde-principal); 
-    color: white; 
-    border: none; 
-    padding: 11px 22px; 
-    border-radius: 6px; 
-    cursor: pointer; 
-    font-size: 14px; 
-    font-weight: 500;
-    font-family: 'Inter', sans-serif;
-    transition: all 0.2s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
+  button { background: var(--verde-principal); color: white; border: none; padding: 11px 22px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500; font-family: 'Inter', sans-serif; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 6px; }
   button:hover { background: var(--verde-oscuro); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(26, 77, 58, 0.3); }
   button:active { transform: translateY(0); }
   button.danger { background: var(--rojo); }
@@ -391,6 +158,8 @@
   button.close-btn:hover { background: var(--rojo-claro); box-shadow: 0 4px 12px rgba(192, 57, 43, 0.4); }
   button.edit-btn { background: var(--azul); }
   button.edit-btn:hover { background: #1f6fa0; box-shadow: 0 4px 12px rgba(41, 128, 185, 0.3); }
+  button.pago-btn { background: var(--naranja); }
+  button.pago-btn:hover { background: #d35400; box-shadow: 0 4px 12px rgba(230, 126, 34, 0.4); }
   
   /* ===== FORMULARIO ===== */
   .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; padding: 25px; background: var(--crema); border-radius: 10px; border: 1px solid var(--gris-medio); }
@@ -434,6 +203,8 @@
   tr.limpieza td { background: #fff8e1 !important; }
   tr.desocupada { opacity: 0.8; }
   tr.desocupada td:first-child { border-left: 4px solid var(--verde-exito); }
+  tr.pendiente td { background: #fff0f0 !important; }
+  tr.pendiente td:first-child { border-left: 4px solid var(--rojo); }
   
   .turno-tabs { margin: 20px 0; display: flex; gap: 8px; flex-wrap: wrap; }
   .turno-tabs button { margin: 0; background: white; color: var(--verde-principal); border: 1px solid var(--verde-principal); }
@@ -449,6 +220,10 @@
   .badge-ocupada { background: var(--rojo-claro); }
   .badge-limpieza { background: #95a5a6; }
   .badge-cerrado { background: var(--gris-oscuro); }
+  .badge-pagado { background: var(--verde-exito); }
+  .badge-pendiente { background: var(--rojo); animation: pulse 2s infinite; }
+  .badge-parcial { background: var(--naranja); }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
   
   .acciones { display: flex; gap: 5px; flex-wrap: wrap; }
   
@@ -462,6 +237,7 @@
   .caja.total { background: linear-gradient(135deg, #d00000, #e85d04); }
   .caja.saldo { background: linear-gradient(135deg, var(--dorado), var(--dorado-oscuro)); }
   .caja.cierre { background: linear-gradient(135deg, var(--verde-principal), var(--verde-oscuro)); }
+  .caja.deuda { background: linear-gradient(135deg, #c0392b, #e74c3c); }
   .caja h3 { font-size: 12px; margin-bottom: 12px; opacity: 0.95; color: white; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; }
   .caja .monto { font-size: 32px; font-weight: 700; }
   
@@ -471,6 +247,11 @@
   
   .resumen-dia { background: linear-gradient(135deg, #d5f5e3, #e8f8f0); padding: 20px 25px; border-radius: 10px; margin: 20px 0; border-left: 5px solid var(--verde-principal); }
   .resumen-dia h3 { color: var(--verde-principal); margin-bottom: 12px; font-family: 'Playfair Display', serif; }
+  
+  /* ===== CUENTAS POR COBRAR ===== */
+  .cuentas-cobrar { background: linear-gradient(135deg, #fff5f5, #ffe0e0); padding: 25px; border-radius: 10px; margin: 20px 0; border: 2px solid var(--rojo-claro); }
+  .cuentas-cobrar h3 { color: var(--rojo); margin-bottom: 15px; font-family: 'Playfair Display', serif; font-size: 20px; }
+  .cuentas-cobrar .total-deuda { font-size: 28px; font-weight: 700; color: var(--rojo); margin: 10px 0; }
   
   .cierre-caja { margin-top: 30px; padding: 30px; background: linear-gradient(135deg, #fadbd8, #f5b7b1); border-radius: 12px; text-align: center; border: 2px solid var(--rojo-claro); }
   .cierre-caja h3 { color: var(--rojo); margin-bottom: 12px; font-family: 'Playfair Display', serif; font-size: 22px; }
@@ -495,7 +276,7 @@
   .footer strong { color: var(--dorado); }
   
   @media print {
-    button, .form-grid, .turno-tabs, .gastos, .acciones, .api-info, .modal-overlay, .selector-dia, .panel-habitaciones, .cierre-caja, .footer, .modo-edicion-banner, .btn-cerrar-sesion { display: none !important; }
+    button, .form-grid, .turno-tabs, .gastos, .acciones, .api-info, .modal-overlay, .selector-dia, .panel-habitaciones, .cierre-caja, .footer, .modo-edicion-banner, .btn-cerrar-sesion, .cuentas-cobrar { display: none !important; }
     body { background: white; }
     .container { box-shadow: none; margin: 0; }
   }
@@ -513,43 +294,26 @@
 </head>
 <body>
 
-<!-- ===== PANTALLA DE LOGIN ===== -->
+<!-- ===== LOGIN ===== -->
 <div class="login-screen" id="loginScreen">
   <div class="login-box">
-    <div class="login-logo">
-      <div class="letra">M</div>
-    </div>
+    <div class="login-logo"><div class="letra">M</div></div>
     <h1>HOTEL <span class="maracuya">MARACUYÁ</span></h1>
     <div class="empresa-sub">Rodrigo II E.I.R.L.</div>
     <div class="titulo-login">🔐 Acceso al Sistema</div>
-    
-    <div class="login-field">
-      <label>👤 Usuario</label>
-      <input type="text" id="loginUsuario" placeholder="Ingrese su usuario" autocomplete="off">
-    </div>
-    <div class="login-field">
-      <label>🔑 Contraseña</label>
-      <input type="password" id="loginPassword" placeholder="Ingrese su contraseña" onkeypress="if(event.key==='Enter')iniciarSesion()">
-    </div>
-    
+    <div class="login-field"><label>👤 Usuario</label><input type="text" id="loginUsuario" placeholder="Ingrese su usuario" autocomplete="off"></div>
+    <div class="login-field"><label>🔑 Contraseña</label><input type="password" id="loginPassword" placeholder="Ingrese su contraseña" onkeypress="if(event.key==='Enter')iniciarSesion()"></div>
     <button class="login-btn" onclick="iniciarSesion()">🔓 INGRESAR AL SISTEMA</button>
-    
-    <div class="login-error" id="loginError">
-      ⚠️ Usuario o contraseña incorrectos. Intente nuevamente.
-    </div>
-    
-    <div class="login-footer">
-      Sistema Integral de Gestión Hotelera · © 2026
-    </div>
+    <div class="login-error" id="loginError">⚠️ Usuario o contraseña incorrectos.</div>
+    <div class="login-footer">Sistema Integral de Gestión Hotelera · © 2026</div>
   </div>
 </div>
 
-<!-- ===== SISTEMA PRINCIPAL ===== -->
+<!-- ===== SISTEMA ===== -->
 <div class="container" id="sistemaPrincipal" style="display:none;">
-  
   <div class="header">
     <button class="btn-cerrar-sesion" onclick="cerrarSesion()">🚪 Cerrar Sesión</button>
-    <div class="logo-container" onclick="document.getElementById('logoInput').click()" title="Clic para cambiar logo">
+    <div class="logo-container" onclick="document.getElementById('logoInput').click()">
       <div id="logoDisplay" class="logo-placeholder">M</div>
       <div class="logo-upload">📷 Cambiar Logo</div>
     </div>
@@ -570,28 +334,27 @@
   <div class="seccion" id="bannerEdicion" style="display:none; padding: 0 40px;">
     <div class="modo-edicion-banner activo">
       <div class="icono-alerta">⚠️</div>
-      <div class="texto">
-        <strong>MODO EDICIÓN ACTIVADO - Día: <span id="fechaEdicion"></span></strong>
-        <small>Está modificando un día ya cerrado. Los cambios afectarán el cuadre de ese día.</small>
-      </div>
-      <button class="small danger" onclick="cancelarEdicion()">❌ Cancelar Edición</button>
+      <div class="texto"><strong>MODO EDICIÓN - Día: <span id="fechaEdicion"></span></strong><small>Modificando día cerrado. Cierre la caja al terminar.</small></div>
+      <button class="small danger" onclick="cancelarEdicion()">❌ Cancelar</button>
     </div>
   </div>
 
+  <!-- MAPA -->
   <div class="seccion">
     <h2 class="titulo-seccion"><span class="icono">🗺️</span>Mapa de Habitaciones</h2>
     <div class="panel-habitaciones">
       <div class="leyenda">
         <div class="leyenda-item"><div class="leyenda-color" style="background:#27ae60;"></div> Disponible</div>
         <div class="leyenda-item"><div class="leyenda-color" style="background:#e74c3c;"></div> Ocupada</div>
-        <div class="leyenda-item"><div class="leyenda-color" style="background:#e67e22;"></div> En Limpieza</div>
-        <div class="leyenda-item"><div class="leyenda-color" style="background:#95a5a6;"></div> Desocupada</div>
+        <div class="leyenda-item"><div class="leyenda-color" style="background:#e67e22;"></div> Limpieza</div>
+        <div class="leyenda-item"><div class="leyenda-color" style="background:#95a5a6;"></div> Libre</div>
       </div>
       <div class="contador-hab" id="contadorHab"></div>
       <div id="mapaHabitaciones"></div>
     </div>
   </div>
 
+  <!-- NAVEGACIÓN -->
   <div class="seccion">
     <h2 class="titulo-seccion"><span class="icono">📅</span>Navegación por Días</h2>
     <div class="selector-dia">
@@ -601,18 +364,16 @@
       <button class="small secondary" onclick="irAyer()">⬅️ Ayer</button>
       <button class="small secondary" onclick="irManana()">➡️ Mañana</button>
       <span id="estadoCaja" style="margin-left:auto;"></span>
-      <button id="btnReabrir" class="small edit-btn" onclick="reabrirCaja()" style="display:none;">🔓 Reabrir Caja</button>
-    </div>
-    <div class="api-info" style="margin-top:15px;">
-      💡 <strong>Mapa interactivo:</strong> Clic en 🟢 verde = nuevo check-in · 🟥 rojo = ver huésped · 🟧 naranja = marcar limpia.
+      <button id="btnReabrir" class="small edit-btn" onclick="reabrirCaja()" style="display:none;">🔓 Reabrir</button>
     </div>
   </div>
 
+  <!-- CHECK-IN -->
   <div class="seccion">
     <h2 class="titulo-seccion"><span class="icono">📝</span>Registro de Check-In</h2>
     <div class="form-grid">
       <div><label>N° Habitación</label><input type="number" id="habitacion" placeholder="Ej: 101"></div>
-      <div><label>Tipo de Habitación</label>
+      <div><label>Tipo</label>
         <select id="tipoHab">
           <option value="Básica">Básica (Simple)</option>
           <option value="Matrimonial">Matrimonial</option>
@@ -621,51 +382,85 @@
           <option value="Suite">Suite</option>
         </select>
       </div>
-      <div><label>DNI (8 dígitos)</label>
+      <div><label>DNI</label>
         <div class="input-group">
           <input type="text" id="dni" maxlength="8" placeholder="12345678" oninput="verificarDNI()">
           <button type="button" class="small warning" onclick="buscarEnEldni()">🔍</button>
           <button type="button" class="small api-btn" onclick="consultarAPI()">⚡</button>
         </div>
       </div>
-      <div><label>Nombre Completo</label><input type="text" id="nombre" placeholder="Se autocompleta con DNI"></div>
-      <div><label>Fecha de Llegada</label><input type="date" id="fechaLlegada" onchange="autoHora('fechaLlegada','horaLlegada')"></div>
-      <div><label>Hora de Llegada</label><input type="time" id="horaLlegada"></div>
+      <div><label>Nombre</label><input type="text" id="nombre" placeholder="Se autocompleta"></div>
+      <div><label>Fecha Llegada</label><input type="date" id="fechaLlegada" onchange="autoHora('fechaLlegada','horaLlegada')"></div>
+      <div><label>Hora Llegada</label><input type="time" id="horaLlegada"></div>
       <div><label>Monto (S/.)</label><input type="number" id="monto" step="0.01" placeholder="0.00"></div>
-      <div><label>N° de Operación</label><input type="text" id="operacion" placeholder="Código de pago"></div>
+      <div><label>Estado de Pago</label>
+        <select id="estadoPago" onchange="toggleFechaPago()">
+          <option value="Pagado">✅ Pagado (ahora)</option>
+          <option value="Pendiente">⏳ Pendiente (pagará después)</option>
+          <option value="Parcial">💰 Pago Parcial</option>
+        </select>
+      </div>
+      <div id="campoFechaPago" style="display:none;"><label>📅 Fecha de Pago</label><input type="date" id="fechaPago" onchange="autoHora('fechaPago','horaPago')"></div>
+      <div id="campoHoraPago" style="display:none;"><label>🕐 Hora de Pago</label><input type="time" id="horaPago"></div>
+      <div id="campoMetodoPago" style="display:none;"><label>Método de Pago</label>
+        <select id="metodoPago">
+          <option value="Efectivo">💵 Efectivo</option>
+          <option value="Yape">📱 Yape</option>
+          <option value="Tarjeta">💳 Tarjeta</option>
+        </select>
+      </div>
+      <div id="campoMontoParcial" style="display:none;"><label>Monto Pagado (S/.)</label><input type="number" id="montoParcial" step="0.01" placeholder="0.00"></div>
+      <div><label>N° Operación</label><input type="text" id="operacion" placeholder="Código"></div>
       <div><label>Turno</label><select id="turno"><option value="Día">☀️ Día</option><option value="Noche">🌙 Noche</option></select></div>
-      <div><label>Método de Pago</label><select id="metodo"><option value="Efectivo">💵 Efectivo</option><option value="Yape">📱 Yape</option><option value="Tarjeta">💳 Tarjeta</option></select></div>
-      <div style="grid-column: 1/-1;"><label>Observaciones</label><input type="text" id="observacion" placeholder="Notas adicionales (opcional)"></div>
+      <div style="grid-column: 1/-1;"><label>Observaciones</label><input type="text" id="observacion" placeholder="Notas"></div>
     </div>
     <div class="form-acciones">
       <button onclick="guardar()">💾 Registrar Check-In</button>
-      <button onclick="limpiarForm()" class="warning">🧹 Limpiar Formulario</button>
-      <button onclick="window.print()" class="success">🖨️ Imprimir Reporte</button>
+      <button onclick="limpiarForm()" class="warning">🧹 Limpiar</button>
+      <button onclick="window.print()" class="success">🖨️ Imprimir</button>
     </div>
   </div>
 
+  <!-- CUENTAS POR COBRAR -->
+  <div class="seccion">
+    <h2 class="titulo-seccion"><span class="icono">💸</span>Cuentas por Cobrar</h2>
+    <div class="cuentas-cobrar">
+      <h3>📋 Huéspedes con Pagos Pendientes</h3>
+      <div class="total-deuda">Total por cobrar: <span id="totalDeuda">S/. 0.00</span></div>
+      <div class="tabla-container" style="margin-top:15px;">
+        <table id="tablaDeudas">
+          <thead><tr><th>Hab.</th><th>Huésped</th><th>DNI</th><th>Total</th><th>Pagado</th><th>Saldo</th><th>Fecha Llegada</th><th>Acción</th></tr></thead>
+          <tbody id="cuerpoDeudas"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- HUÉSPEDES -->
   <div class="seccion">
     <h2 class="titulo-seccion"><span class="icono">📋</span>Registro de Huéspedes</h2>
-    <div class="subtitulo">Listado de huéspedes registrados en el día seleccionado</div>
+    <div class="subtitulo">Huéspedes del día seleccionado</div>
     <div class="turno-tabs">
       <button onclick="filtrar('todos')" class="active" id="btn-todos">📊 Todos</button>
-      <button onclick="filtrar('Día')" id="btn-Día">☀️ Turno Día</button>
-      <button onclick="filtrar('Noche')" id="btn-Noche">🌙 Turno Noche</button>
+      <button onclick="filtrar('Día')" id="btn-Día">☀️ Día</button>
+      <button onclick="filtrar('Noche')" id="btn-Noche">🌙 Noche</button>
       <button onclick="filtrar('ocupadas')" id="btn-ocupadas">🛏️ Ocupadas</button>
-      <button onclick="filtrar('limpieza')" id="btn-limpieza">🧹 En Limpieza</button>
+      <button onclick="filtrar('limpieza')" id="btn-limpieza">🧹 Limpieza</button>
+      <button onclick="filtrar('pendientes')" id="btn-pendientes">⏳ Pendientes</button>
     </div>
     <div class="tabla-container">
       <table id="tabla">
-        <thead><tr><th>Hab.</th><th>Tipo</th><th>DNI</th><th>Nombre</th><th>Llegada</th><th>Salida</th><th>Noches</th><th>Monto</th><th>N° Op.</th><th>Turno</th><th>Método</th><th>Obs.</th><th>Acciones</th></tr></thead>
+        <thead><tr><th>Hab.</th><th>Tipo</th><th>DNI</th><th>Nombre</th><th>Llegada</th><th>Salida</th><th>Noches</th><th>Monto</th><th>Pago</th><th>F.Pago</th><th>Método</th><th>N°Op.</th><th>Turno</th><th>Obs.</th><th>Acciones</th></tr></thead>
         <tbody id="cuerpo"></tbody>
       </table>
     </div>
-    <div class="resumen-dia" id="resumenDia">
+    <div class="resumen-dia">
       <h3>📊 Resumen del Día</h3>
       <div id="contenidoResumen"></div>
     </div>
   </div>
 
+  <!-- CUADRE -->
   <div class="seccion">
     <h2 class="titulo-seccion"><span class="icono">💰</span>Cuadre de Caja</h2>
     <div class="cuadre">
@@ -674,110 +469,117 @@
       <div class="caja tarjeta"><h3>Tarjeta</h3><div class="monto" id="totalTarjeta">S/. 0.00</div></div>
       <div class="caja efectivo"><h3>Efectivo Cobrado</h3><div class="monto" id="totalEfectivo">S/. 0.00</div></div>
       <div class="caja total"><h3>Total Ingresos</h3><div class="monto" id="totalGeneral">S/. 0.00</div></div>
-      <div class="caja cierre"><h3>Efectivo en Caja</h3><div class="monto" id="efectivoCaja">S/. 0.00</div></div>
+      <div class="caja deuda"><h3>⚠️ Por Cobrar</h3><div class="monto" id="totalPendiente">S/. 0.00</div></div>
+      <div class="caja cierre"><h3>💵 Efectivo en Caja</h3><div class="monto" id="efectivoCaja">S/. 0.00</div></div>
     </div>
   </div>
 
+  <!-- GASTOS -->
   <div class="seccion">
     <h2 class="titulo-seccion"><span class="icono">💸</span>Gastos del Día</h2>
     <div class="gastos">
       <div style="margin: 10px 0; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-        <input type="text" id="descGasto" placeholder="Descripción del gasto">
-        <input type="number" id="montoGasto" step="0.01" placeholder="Monto S/.">
-        <button onclick="agregarGasto()">➕ Agregar Gasto</button>
+        <input type="text" id="descGasto" placeholder="Descripción">
+        <input type="number" id="montoGasto" step="0.01" placeholder="Monto">
+        <button onclick="agregarGasto()">➕ Agregar</button>
       </div>
       <div class="tabla-container" style="margin-top:15px;">
-        <table id="tablaGastos"><thead><tr><th>Descripción</th><th>Monto</th><th style="width:80px;">Acción</th></tr></thead><tbody id="cuerpoGastos"></tbody></table>
+        <table><thead><tr><th>Descripción</th><th>Monto</th><th style="width:80px;">Acción</th></tr></thead><tbody id="cuerpoGastos"></tbody></table>
       </div>
       <div style="margin-top: 20px; padding: 18px; background: linear-gradient(135deg, #d4edda, #e8f8f0); border-radius: 8px; border-left: 4px solid var(--verde-exito);">
-        <div style="font-size:14px;"><strong>Total Gastos:</strong> <span id="totalGastos">S/. 0.00</span></div>
+        <strong>Total Gastos:</strong> <span id="totalGastos">S/. 0.00</span>
       </div>
     </div>
   </div>
 
+  <!-- CIERRE -->
   <div class="seccion">
     <div class="cierre-caja">
-      <h3>🔒 Cierre de Caja del Día</h3>
-      <p>Al cerrar la caja, el efectivo restante se transferirá automáticamente como saldo inicial del día siguiente.</p>
-      <button class="close-btn" onclick="cerrarCaja()">🔒 CERRAR CAJA DEL DÍA</button>
+      <h3>🔒 Cierre de Caja</h3>
+      <p>El efectivo restante pasará como saldo inicial del día siguiente.</p>
+      <button class="close-btn" onclick="cerrarCaja()">🔒 CERRAR CAJA</button>
     </div>
   </div>
 
   <div class="footer">
-    <strong>HOTEL MARACUYÁ RODRIGO II E.I.R.L.</strong> · Sistema de Gestión Hotelera · Todos los derechos reservados © 2026
+    <strong>HOTEL MARACUYÁ RODRIGO II E.I.R.L.</strong> · Sistema de Gestión · © 2026
   </div>
 </div>
 
-<!-- MODAL DE SALIDA -->
+<!-- MODAL SALIDA -->
 <div class="modal-overlay" id="modalSalida">
   <div class="modal">
     <h3>🚪 Registrar Salida</h3>
     <div class="info-huesped" id="infoHuesped"></div>
-    <label>Fecha de Salida</label><input type="date" id="fechaSalida" onchange="autoHora('fechaSalida','horaSalida'); actualizarResumen()">
-    <label>Hora de Salida</label><input type="time" id="horaSalida" onchange="actualizarResumen()">
-    <label>Monto Final (S/.) <small style="font-weight:normal; text-transform:none;">(opcional, si cambia)</small></label>
-    <input type="number" id="montoFinal" step="0.01" placeholder="Dejar vacío para mantener el original" onchange="actualizarResumen()">
+    <label>Fecha Salida</label><input type="date" id="fechaSalida" onchange="autoHora('fechaSalida','horaSalida'); actualizarResumen()">
+    <label>Hora Salida</label><input type="time" id="horaSalida" onchange="actualizarResumen()">
+    <label>Monto Final (S/.) <small style="font-weight:normal; text-transform:none;">(opcional)</small></label>
+    <input type="number" id="montoFinal" step="0.01" placeholder="Vacío = mantener original" onchange="actualizarResumen()">
     <div class="resumen" id="resumenSalida"></div>
     <div class="botones">
       <button onclick="cerrarModal()" class="warning">Cancelar</button>
-      <button onclick="confirmarSalida()" class="success">✅ Confirmar Salida</button>
+      <button onclick="confirmarSalida()" class="success">✅ Confirmar</button>
     </div>
   </div>
 </div>
 
-<!-- MODAL DE EDICIÓN -->
+<!-- MODAL PAGO -->
+<div class="modal-overlay" id="modalPago">
+  <div class="modal">
+    <h3>💰 Registrar Pago</h3>
+    <div class="info-huesped" id="infoPago"></div>
+    <label>Fecha de Pago</label><input type="date" id="pagoFecha">
+    <label>Hora de Pago</label><input type="time" id="pagoHora">
+    <label>Método de Pago</label>
+    <select id="pagoMetodo">
+      <option value="Efectivo">💵 Efectivo</option>
+      <option value="Yape">📱 Yape</option>
+      <option value="Tarjeta">💳 Tarjeta</option>
+    </select>
+    <label>Monto a Pagar (S/.)</label><input type="number" id="pagoMonto" step="0.01">
+    <label>N° de Operación</label><input type="text" id="pagoOperacion" placeholder="Código">
+    <div class="resumen" id="resumenPago"></div>
+    <div class="botones">
+      <button onclick="cerrarModalPago()" class="warning">Cancelar</button>
+      <button onclick="confirmarPago()" class="success">💰 Confirmar Pago</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EDITAR -->
 <div class="modal-overlay" id="modalEditar">
   <div class="modal">
     <h3>✏️ Editar Registro</h3>
     <div class="info-huesped" id="infoEditar"></div>
     <label>Monto (S/.)</label><input type="number" id="editMonto" step="0.01">
+    <label>Estado de Pago</label>
+    <select id="editEstadoPago">
+      <option value="Pagado">✅ Pagado</option>
+      <option value="Pendiente">⏳ Pendiente</option>
+      <option value="Parcial">💰 Parcial</option>
+    </select>
     <label>Método de Pago</label>
     <select id="editMetodo"><option value="Efectivo">💵 Efectivo</option><option value="Yape">📱 Yape</option><option value="Tarjeta">💳 Tarjeta</option></select>
-    <label>N° de Operación</label><input type="text" id="editOperacion">
+    <label>N° Operación</label><input type="text" id="editOperacion">
     <label>Observaciones</label><input type="text" id="editObservacion">
     <div class="botones">
       <button onclick="cerrarModalEditar()" class="warning">Cancelar</button>
-      <button onclick="guardarEdicion()" class="success">💾 Guardar Cambios</button>
+      <button onclick="guardarEdicion()" class="success">💾 Guardar</button>
     </div>
   </div>
 </div>
 
 <script>
-// ==========================================
-// HOTEL MARACUYÁ RODRIGO II E.I.R.L.
-// Sistema Integral de Gestión Hotelera
-// ==========================================
-
-// ===== USUARIOS DEL SISTEMA =====
-const USUARIOS = {
-  'RODRIGO': 'RODRIGO'  // usuario: RODRIGO / contraseña: RODRIGO
-  // Puedes agregar más usuarios así: 'USUARIO2': 'CONTRASEÑA2'
-};
+const USUARIOS = { 'RODRIGO': 'RODRIGO' };
 
 const CONFIG_HABITACIONES = {
   '1': { '102': 'Matrimonial', '103': 'Matrimonial' },
-  '2': { 
-    '201': 'Matrimonial', '202': 'Matrimonial',
-    '203': 'Básica', '205': 'Básica',
-    '204': 'Doble', '206': 'Doble', '207': 'Doble'
-  },
-  '3': { 
-    '301': 'Matrimonial', '302': 'Matrimonial',
-    '303': 'Básica',
-    '304': 'Triple',   // ✅ AGREGADA
-    '305': 'Doble', '307': 'Doble',
-    '306': 'Triple', '308': 'Triple', '309': 'Triple'
-  },
-  '4': { 
-    '403': 'Matrimonial',
-    '405': 'Básica',
-    '401': 'Doble',
-    '402': 'Suite', '404': 'Suite', '406': 'Suite',
-    '407': 'Básica'
-  }
+  '2': { '201': 'Matrimonial', '202': 'Matrimonial', '203': 'Básica', '205': 'Básica', '204': 'Doble', '206': 'Doble', '207': 'Doble' },
+  '3': { '301': 'Matrimonial', '302': 'Matrimonial', '303': 'Básica', '304': 'Triple', '305': 'Doble', '307': 'Doble', '306': 'Triple', '308': 'Triple', '309': 'Triple' },
+  '4': { '403': 'Matrimonial', '405': 'Básica', '401': 'Doble', '402': 'Suite', '404': 'Suite', '406': 'Suite', '407': 'Básica' }
 };
 
-const API_TOKEN = 'TU_TOKEN_AQUI'; 
+const API_TOKEN = 'TU_TOKEN_AQUI';
 const API_URL = 'https://apis.net.pe/api/consulta-dni-api?dni=';
 
 let registros = JSON.parse(localStorage.getItem('hotel_registros') || '[]');
@@ -785,23 +587,18 @@ let gastos = JSON.parse(localStorage.getItem('hotel_gastos') || '[]');
 let cierres = JSON.parse(localStorage.getItem('hotel_cierres') || '{}');
 let filtroActual = 'todos';
 let idSalidaActual = null;
+let idPagoActual = null;
 let idEditarActual = null;
 let fechaVistaActual = new Date().toISOString().split('T')[0];
 let modoEdicion = false;
 let usuarioLogueado = null;
 
-// ===== SISTEMA DE LOGIN =====
+// ===== LOGIN =====
 function iniciarSesion() {
   const usuario = document.getElementById('loginUsuario').value.trim().toUpperCase();
   const password = document.getElementById('loginPassword').value;
   const errorEl = document.getElementById('loginError');
-  
-  if (!usuario || !password) {
-    errorEl.textContent = '⚠️ Complete usuario y contraseña.';
-    errorEl.classList.add('visible');
-    return;
-  }
-  
+  if (!usuario || !password) { errorEl.textContent = '⚠️ Complete usuario y contraseña.'; errorEl.classList.add('visible'); return; }
   if (USUARIOS[usuario] && USUARIOS[usuario] === password) {
     usuarioLogueado = usuario;
     sessionStorage.setItem('hotel_usuario', usuario);
@@ -810,15 +607,14 @@ function iniciarSesion() {
     document.getElementById('usuarioActual').textContent = usuario;
     inicializarSistema();
   } else {
-    errorEl.textContent = '⚠️ Usuario o contraseña incorrectos. Intente nuevamente.';
+    errorEl.textContent = '⚠️ Usuario o contraseña incorrectos.';
     errorEl.classList.add('visible');
     document.getElementById('loginPassword').value = '';
     document.getElementById('loginPassword').focus();
   }
 }
-
 function cerrarSesion() {
-  if (!confirm('¿Está seguro que desea cerrar sesión?')) return;
+  if (!confirm('¿Cerrar sesión?')) return;
   sessionStorage.removeItem('hotel_usuario');
   usuarioLogueado = null;
   document.getElementById('loginScreen').classList.remove('oculto');
@@ -826,45 +622,46 @@ function cerrarSesion() {
   document.getElementById('loginUsuario').value = '';
   document.getElementById('loginPassword').value = '';
   document.getElementById('loginError').classList.remove('visible');
-  document.getElementById('loginUsuario').focus();
 }
-
 function verificarSesion() {
-  const usuarioGuardado = sessionStorage.getItem('hotel_usuario');
-  if (usuarioGuardado && USUARIOS[usuarioGuardado]) {
-    usuarioLogueado = usuarioGuardado;
+  const u = sessionStorage.getItem('hotel_usuario');
+  if (u && USUARIOS[u]) {
+    usuarioLogueado = u;
     document.getElementById('loginScreen').classList.add('oculto');
     document.getElementById('sistemaPrincipal').style.display = 'block';
-    document.getElementById('usuarioActual').textContent = usuarioGuardado;
+    document.getElementById('usuarioActual').textContent = u;
     inicializarSistema();
   }
 }
 
-// ===== RELOJ EN VIVO =====
+// ===== RELOJ =====
 function actualizarReloj() {
   const ahora = new Date();
-  const opciones = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-  document.getElementById('fechaActual').textContent = ahora.toLocaleDateString('es-PE', opciones);
+  document.getElementById('fechaActual').textContent = ahora.toLocaleDateString('es-PE', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
   document.getElementById('horaActual').textContent = ahora.toLocaleTimeString('es-PE', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
 }
 setInterval(actualizarReloj, 1000);
 
 // ===== LOGO =====
 function cargarLogo(event) {
-  const file = event.target.files[0];
-  if (!file) return;
+  const file = event.target.files[0]; if (!file) return;
   const reader = new FileReader();
-  reader.onload = function(e) {
-    localStorage.setItem('hotel_logo', e.target.result);
-    mostrarLogo(e.target.result);
-  };
+  reader.onload = function(e) { localStorage.setItem('hotel_logo', e.target.result); mostrarLogo(e.target.result); };
   reader.readAsDataURL(file);
 }
-function mostrarLogo(src) {
-  document.getElementById('logoDisplay').innerHTML = `<img src="${src}" alt="Logo">`;
-}
+function mostrarLogo(src) { document.getElementById('logoDisplay').innerHTML = `<img src="${src}" alt="Logo">`; }
 const logoGuardado = localStorage.getItem('hotel_logo');
 if (logoGuardado) mostrarLogo(logoGuardado);
+
+// ===== TOGGLE FECHA PAGO =====
+function toggleFechaPago() {
+  const estado = document.getElementById('estadoPago').value;
+  const mostrar = estado !== 'Pagado';
+  document.getElementById('campoFechaPago').style.display = mostrar ? 'block' : 'none';
+  document.getElementById('campoHoraPago').style.display = mostrar ? 'block' : 'none';
+  document.getElementById('campoMetodoPago').style.display = mostrar ? 'block' : 'none';
+  document.getElementById('campoMontoParcial').style.display = estado === 'Parcial' ? 'block' : 'none';
+}
 
 // ===== HABITACIONES =====
 function getEstadoHabitacion(numHab) {
@@ -875,10 +672,8 @@ function getEstadoHabitacion(numHab) {
 function renderizarMapaHabitaciones() {
   const contenedor = document.getElementById('mapaHabitaciones');
   const contadorEl = document.getElementById('contadorHab');
-  
   let html = '';
   let total = 0, disponibles = 0, ocupadas = 0, limpieza = 0;
-  
   for (const [piso, habitaciones] of Object.entries(CONFIG_HABITACIONES)) {
     html += `<div class="piso"><div class="piso-titulo">🏢 Piso ${piso}</div><div class="habitaciones-grid">`;
     for (const [num, tipo] of Object.entries(habitaciones)) {
@@ -887,23 +682,15 @@ function renderizarMapaHabitaciones() {
       if (estado === 'Disponible') disponibles++;
       else if (estado === 'Ocupada') ocupadas++;
       else if (estado === 'Limpieza') limpieza++;
-      
       const clase = estado === 'Disponible' ? 'hab-disponible' : estado === 'Ocupada' ? 'hab-ocupada' : estado === 'Limpieza' ? 'hab-limpieza' : 'hab-desocupada';
       const icono = estado === 'Disponible' ? '✅' : estado === 'Ocupada' ? '🛏️' : estado === 'Limpieza' ? '🧹' : '🔓';
       const onclick = estado === 'Disponible' ? `seleccionarHabitacion('${num}', '${tipo}')` : estado === 'Ocupada' ? `verInfoHuesped(${registro.id})` : estado === 'Limpieza' ? `marcarLimpiezaLista(${registro.id})` : '';
-      
       html += `<div class="habitacion ${clase}" onclick="${onclick}" title="${tipo} - ${estado}"><div class="numero">${num}</div><div class="tipo">${tipo}</div><div class="estado-icon">${icono}</div></div>`;
     }
     html += `</div></div>`;
   }
-  
   contenedor.innerHTML = html;
-  contadorEl.innerHTML = `
-    <div class="contador-item">🏨 <strong>${total}</strong> Total</div>
-    <div class="contador-item" style="color:#27ae60;">✅ <strong>${disponibles}</strong> Disponibles</div>
-    <div class="contador-item" style="color:#e74c3c;">🛏️ <strong>${ocupadas}</strong> Ocupadas</div>
-    <div class="contador-item" style="color:#e67e22;">🧹 <strong>${limpieza}</strong> Limpieza</div>
-  `;
+  contadorEl.innerHTML = `<div class="contador-item">🏨 <strong>${total}</strong> Total</div><div class="contador-item" style="color:#27ae60;">✅ <strong>${disponibles}</strong> Disponibles</div><div class="contador-item" style="color:#e74c3c;">🛏️ <strong>${ocupadas}</strong> Ocupadas</div><div class="contador-item" style="color:#e67e22;">🧹 <strong>${limpieza}</strong> Limpieza</div>`;
 }
 
 function seleccionarHabitacion(num, tipo) {
@@ -916,9 +703,9 @@ function seleccionarHabitacion(num, tipo) {
 }
 
 function verInfoHuesped(id) {
-  const r = registros.find(x => x.id === id);
-  if (!r) return;
-  alert(`🛏️ Habitación ${r.habitacion} (${r.tipoHab})\n👤 ${r.nombre}\n📄 DNI: ${r.dni}\n🕐 Llegada: ${formatFechaLarga(r.fechaLlegada, r.horaLlegada)}\n💰 Monto: S/. ${r.monto.toFixed(2)}\n\nUse el botón "🚪 Salida" en la tabla para registrar la salida.`);
+  const r = registros.find(x => x.id === id); if (!r) return;
+  const estadoPagoBadge = r.estadoPago === 'Pagado' ? '✅ Pagado' : r.estadoPago === 'Pendiente' ? '⏳ Pendiente' : '💰 Parcial';
+  alert(`🛏️ Habitación ${r.habitacion} (${r.tipoHab})\n👤 ${r.nombre}\n📄 DNI: ${r.dni}\n🕐 Llegada: ${formatFechaLarga(r.fechaLlegada, r.horaLlegada)}\n💰 Monto: S/. ${r.monto.toFixed(2)}\n💳 Pago: ${estadoPagoBadge}\n\nUse "🚪 Salida" en la tabla para registrar salida.`);
 }
 
 function autoHora(idFecha, idHora) {
@@ -929,22 +716,24 @@ function autoHora(idFecha, idHora) {
 function cambiarDia() {
   fechaVistaActual = document.getElementById('fechaVista').value;
   if (modoEdicion && !cierres[fechaVistaActual]) cancelarEdicion();
-  renderizar(); renderizarGastos(); calcularCuadre(); renderizarMapaHabitaciones(); actualizarBotonReabrir();
+  renderizar(); renderizarGastos(); calcularCuadre(); renderizarMapaHabitaciones(); renderizarDeudas(); actualizarBotonReabrir();
 }
 function irAHoy() { fechaVistaActual = new Date().toISOString().split('T')[0]; document.getElementById('fechaVista').value = fechaVistaActual; cambiarDia(); }
 function irAyer() { const d = new Date(fechaVistaActual); d.setDate(d.getDate() - 1); fechaVistaActual = d.toISOString().split('T')[0]; document.getElementById('fechaVista').value = fechaVistaActual; cambiarDia(); }
 function irManana() { const d = new Date(fechaVistaActual); d.setDate(d.getDate() + 1); fechaVistaActual = d.toISOString().split('T')[0]; document.getElementById('fechaVista').value = fechaVistaActual; cambiarDia(); }
 
 function verificarDNI() { const dni = document.getElementById('dni').value.trim(); if (dni.length === 8 && API_TOKEN !== 'TU_TOKEN_AQUI') consultarAPI(); }
-function buscarEnEldni() { const dni = document.getElementById('dni').value.trim(); if (dni.length === 8) window.open(`https://eldni.com/pe/buscar-datos-por-dni?dni=${dni}`, '_blank'); else alert('⚠️ Ingrese un DNI de 8 dígitos.'); }
+function buscarEnEldni() { const dni = document.getElementById('dni').value.trim(); if (dni.length === 8) window.open(`https://eldni.com/pe/buscar-datos-por-dni?dni=${dni}`, '_blank'); else alert('⚠️ DNI de 8 dígitos.'); }
 async function consultarAPI() {
   const dni = document.getElementById('dni').value.trim();
-  if (dni.length !== 8) return alert('⚠️ El DNI debe tener 8 dígitos.');
+  if (dni.length !== 8) return alert('⚠️ DNI de 8 dígitos.');
   if (API_TOKEN === 'TU_TOKEN_AQUI') { buscarEnEldni(); return; }
   try { const r = await fetch(API_URL + dni, { headers: { 'Authorization': `Bearer ${API_TOKEN}` } }); const d = await r.json(); document.getElementById('nombre').value = `${d.nombres||''} ${d.apellidoPaterno||''} ${d.apellidoMaterno||''}`.trim() || d.nombre || ''; } catch(e) { buscarEnEldni(); }
 }
 
+// ===== CHECK-IN =====
 function guardar() {
+  const estadoPago = document.getElementById('estadoPago').value;
   const reg = {
     id: Date.now(),
     habitacion: document.getElementById('habitacion').value,
@@ -955,28 +744,37 @@ function guardar() {
     horaLlegada: document.getElementById('horaLlegada').value,
     fechaSalida: null, horaSalida: null,
     monto: parseFloat(document.getElementById('monto').value) || 0,
+    estadoPago: estadoPago,
+    fechaPago: estadoPago === 'Pagado' ? document.getElementById('fechaLlegada').value : document.getElementById('fechaPago').value,
+    horaPago: estadoPago === 'Pagado' ? document.getElementById('horaLlegada').value : document.getElementById('horaPago').value,
+    metodo: estadoPago === 'Pagado' ? document.getElementById('metodo').value : document.getElementById('metodoPago').value,
+    montoPagado: estadoPago === 'Parcial' ? (parseFloat(document.getElementById('montoParcial').value) || 0) : (estadoPago === 'Pagado' ? (parseFloat(document.getElementById('monto').value) || 0) : 0),
     operacion: document.getElementById('operacion').value,
     turno: document.getElementById('turno').value,
-    metodo: document.getElementById('metodo').value,
     observacion: document.getElementById('observacion').value,
     estado: 'Ocupada',
     diaRegistro: document.getElementById('fechaLlegada').value
   };
   const { estado } = getEstadoHabitacion(reg.habitacion);
-  if (estado === 'Ocupada') { if (!confirm(`⚠️ La habitación ${reg.habitacion} está OCUPADA. ¿Registrar de todas formas?`)) return; }
-  if (!reg.habitacion || !reg.nombre || !reg.fechaLlegada || !reg.monto) { alert('⚠️ Complete: Habitación, Nombre, Fecha de Llegada y Monto'); return; }
+  if (estado === 'Ocupada') { if (!confirm(`⚠️ Habitación ${reg.habitacion} OCUPADA. ¿Registrar?`)) return; }
+  if (!reg.habitacion || !reg.nombre || !reg.fechaLlegada || !reg.monto) { alert('⚠️ Complete: Habitación, Nombre, Fecha y Monto'); return; }
   registros.push(reg);
   localStorage.setItem('hotel_registros', JSON.stringify(registros));
-  limpiarForm(); renderizar(); calcularCuadre(); renderizarMapaHabitaciones(); actualizarBotonReabrir();
-  alert(`✅ Check-In registrado exitosamente.\nHabitación: ${reg.habitacion} (${reg.tipoHab})\nHuésped: ${reg.nombre}`);
+  limpiarForm(); renderizar(); calcularCuadre(); renderizarMapaHabitaciones(); renderizarDeudas(); actualizarBotonReabrir();
+  alert(`✅ Check-In registrado.\nHab: ${reg.habitacion} (${reg.tipoHab})\nHuésped: ${reg.nombre}\nPago: ${reg.estadoPago}`);
 }
 
-function limpiarForm() { ['habitacion','dni','nombre','fechaLlegada','horaLlegada','monto','operacion','observacion'].forEach(id => document.getElementById(id).value = ''); }
+function limpiarForm() {
+  ['habitacion','dni','nombre','fechaLlegada','horaLlegada','monto','operacion','observacion','fechaPago','horaPago','montoParcial'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('estadoPago').value = 'Pagado';
+  toggleFechaPago();
+}
 
+// ===== SALIDA =====
 function abrirModalSalida(id) {
   const r = registros.find(x => x.id === id); if (!r) return;
   idSalidaActual = id;
-  document.getElementById('infoHuesped').innerHTML = `<strong>🛏️ Habitación ${r.habitacion}</strong> · ${r.tipoHab}<br><strong>👤 Huésped:</strong> ${r.nombre}<br><strong>📄 DNI:</strong> ${r.dni}<br><strong>🕐 Llegada:</strong> ${formatFechaLarga(r.fechaLlegada, r.horaLlegada)}`;
+  document.getElementById('infoHuesped').innerHTML = `<strong>🛏️ Hab. ${r.habitacion}</strong> · ${r.tipoHab}<br><strong>👤</strong> ${r.nombre} (DNI: ${r.dni})<br><strong>🕐 Llegada:</strong> ${formatFechaLarga(r.fechaLlegada, r.horaLlegada)}<br><strong>💰 Estado:</strong> ${r.estadoPago}`;
   const hoy = new Date();
   document.getElementById('fechaSalida').value = hoy.toISOString().split('T')[0];
   document.getElementById('horaSalida').value = hoy.toTimeString().slice(0,5);
@@ -988,24 +786,30 @@ function abrirModalSalida(id) {
 function actualizarResumen() {
   const r = registros.find(x => x.id === idSalidaActual); if (!r) return;
   const fs = document.getElementById('fechaSalida').value; const hs = document.getElementById('horaSalida').value;
-  if (!fs || !hs) { document.getElementById('resumenSalida').innerHTML = '⏳ Seleccione fecha y hora de salida...'; return; }
+  if (!fs || !hs) { document.getElementById('resumenSalida').innerHTML = '⏳ Seleccione fecha y hora...'; return; }
   const llegada = new Date(r.fechaLlegada + 'T' + (r.horaLlegada || '00:00')); const salida = new Date(fs + 'T' + hs); const diffMs = salida - llegada;
-  if (diffMs < 0) { document.getElementById('resumenSalida').innerHTML = '⚠️ La salida es ANTERIOR a la llegada.'; return; }
+  if (diffMs < 0) { document.getElementById('resumenSalida').innerHTML = '⚠️ Salida anterior a llegada.'; return; }
   const horas = diffMs / (1000*60*60); const noches = Math.max(1, Math.ceil(horas / 24));
-  document.getElementById('resumenSalida').innerHTML = `📊 <strong>Duración:</strong> ${horas.toFixed(1)} horas<br>🌙 <strong>Noches de estadía:</strong> ${noches}<br>💰 <strong>Total a cobrar:</strong> S/. ${(parseFloat(document.getElementById('montoFinal').value) || r.monto).toFixed(2)}`;
+  document.getElementById('resumenSalida').innerHTML = `📊 <strong>Duración:</strong> ${horas.toFixed(1)} horas<br>🌙 <strong>Noches:</strong> ${noches}<br>💰 <strong>Total:</strong> S/. ${(parseFloat(document.getElementById('montoFinal').value) || r.monto).toFixed(2)}`;
 }
 
 function confirmarSalida() {
   const fs = document.getElementById('fechaSalida').value; const hs = document.getElementById('horaSalida').value;
-  if (!fs || !hs) return alert('⚠️ Seleccione fecha y hora de salida.');
+  if (!fs || !hs) return alert('⚠️ Seleccione fecha y hora.');
   const r = registros.find(x => x.id === idSalidaActual);
   const llegada = new Date(r.fechaLlegada + 'T' + (r.horaLlegada || '00:00')); const salida = new Date(fs + 'T' + hs);
-  if (salida < llegada) return alert('⚠️ La salida no puede ser anterior a la llegada.');
+  if (salida < llegada) return alert('⚠️ Salida anterior a llegada.');
   r.fechaSalida = fs; r.horaSalida = hs; r.estado = 'Limpieza';
-  const nuevoMonto = parseFloat(document.getElementById('montoFinal').value); if (nuevoMonto > 0) r.monto = nuevoMonto;
+  const nuevoMonto = parseFloat(document.getElementById('montoFinal').value);
+  if (nuevoMonto > 0) {
+    const diff = nuevoMonto - r.monto;
+    r.monto = nuevoMonto;
+    if (r.estadoPago === 'Pagado') r.montoPagado = nuevoMonto;
+    else if (r.estadoPago === 'Parcial') r.montoPagado = Math.min(r.montoPagado, nuevoMonto);
+  }
   localStorage.setItem('hotel_registros', JSON.stringify(registros));
-  cerrarModal(); renderizar(); calcularCuadre(); renderizarMapaHabitaciones(); actualizarBotonReabrir();
-  alert(`✅ Salida registrada exitosamente.\nHabitación ${r.habitacion} marcada para 🧹 limpieza.`);
+  cerrarModal(); renderizar(); calcularCuadre(); renderizarMapaHabitaciones(); renderizarDeudas(); actualizarBotonReabrir();
+  alert(`✅ Salida registrada. Hab. ${r.habitacion} → 🧹 limpieza.`);
 }
 
 function marcarLimpiezaLista(id) {
@@ -1013,16 +817,78 @@ function marcarLimpiezaLista(id) {
   r.estado = 'Desocupada';
   localStorage.setItem('hotel_registros', JSON.stringify(registros));
   renderizar(); renderizarMapaHabitaciones();
-  alert(`✅ Habitación ${r.habitacion} limpia y disponible.`);
+  alert(`✅ Hab. ${r.habitacion} limpia y disponible.`);
 }
 
 function cerrarModal() { document.getElementById('modalSalida').classList.remove('active'); idSalidaActual = null; }
 
+// ===== PAGO =====
+function abrirModalPago(id) {
+  const r = registros.find(x => x.id === id); if (!r) return;
+  idPagoActual = id;
+  const saldo = r.monto - (r.montoPagado || 0);
+  document.getElementById('infoPago').innerHTML = `<strong>🛏️ Hab. ${r.habitacion}</strong> · ${r.tipoHab}<br><strong>👤</strong> ${r.nombre} (DNI: ${r.dni})<br><strong>💰 Total:</strong> S/. ${r.monto.toFixed(2)}<br><strong>✅ Pagado:</strong> S/. ${(r.montoPagado || 0).toFixed(2)}<br><strong>⚠️ Saldo:</strong> S/. ${saldo.toFixed(2)}`;
+  const hoy = new Date();
+  document.getElementById('pagoFecha').value = hoy.toISOString().split('T')[0];
+  document.getElementById('pagoHora').value = hoy.toTimeString().slice(0,5);
+  document.getElementById('pagoMonto').value = saldo.toFixed(2);
+  document.getElementById('pagoOperacion').value = '';
+  actualizarResumenPago();
+  document.getElementById('modalPago').classList.add('active');
+}
+
+function actualizarResumenPago() {
+  const r = registros.find(x => x.id === idPagoActual); if (!r) return;
+  const monto = parseFloat(document.getElementById('pagoMonto').value) || 0;
+  const saldo = r.monto - (r.montoPagado || 0);
+  const nuevoPagado = (r.montoPagado || 0) + monto;
+  const nuevoSaldo = r.monto - nuevoPagado;
+  document.getElementById('resumenPago').innerHTML = `💰 <strong>Monto a pagar:</strong> S/. ${monto.toFixed(2)}<br>✅ <strong>Total pagado:</strong> S/. ${nuevoPagado.toFixed(2)}<br>⚠️ <strong>Saldo restante:</strong> S/. ${Math.max(0, nuevoSaldo).toFixed(2)}`;
+}
+
+document.getElementById('pagoMonto').addEventListener('input', actualizarResumenPago);
+
+function confirmarPago() {
+  const r = registros.find(x => x.id === idPagoActual); if (!r) return;
+  const fecha = document.getElementById('pagoFecha').value;
+  const hora = document.getElementById('pagoHora').value;
+  const metodo = document.getElementById('pagoMetodo').value;
+  const monto = parseFloat(document.getElementById('pagoMonto').value) || 0;
+  const operacion = document.getElementById('pagoOperacion').value;
+  
+  if (!fecha || !hora) return alert('⚠️ Seleccione fecha y hora de pago.');
+  if (monto <= 0) return alert('⚠️ Monto inválido.');
+  
+  const saldo = r.monto - (r.montoPagado || 0);
+  if (monto > saldo + 0.01) { if (!confirm(`⚠️ El monto (S/. ${monto.toFixed(2)}) es mayor al saldo (S/. ${saldo.toFixed(2)}). ¿Continuar?`)) return; }
+  
+  r.montoPagado = (r.montoPagado || 0) + monto;
+  r.fechaPago = fecha;
+  r.horaPago = hora;
+  r.metodo = metodo;
+  if (operacion) r.operacion = operacion;
+  
+  if (r.montoPagado >= r.monto - 0.01) {
+    r.estadoPago = 'Pagado';
+  } else {
+    r.estadoPago = 'Parcial';
+  }
+  
+  localStorage.setItem('hotel_registros', JSON.stringify(registros));
+  cerrarModalPago();
+  renderizar(); calcularCuadre(); renderizarDeudas();
+  alert(`✅ Pago registrado: S/. ${monto.toFixed(2)}\nMétodo: ${metodo}\nNuevo saldo: S/. ${Math.max(0, r.monto - r.montoPagado).toFixed(2)}`);
+}
+
+function cerrarModalPago() { document.getElementById('modalPago').classList.remove('active'); idPagoActual = null; }
+
+// ===== EDITAR =====
 function abrirModalEditar(id) {
   const r = registros.find(x => x.id === id); if (!r) return;
   idEditarActual = id;
-  document.getElementById('infoEditar').innerHTML = `<strong>🛏️ Habitación ${r.habitacion}</strong> · ${r.tipoHab}<br><strong>👤 Huésped:</strong> ${r.nombre} (DNI: ${r.dni})<br><strong>📅 Fecha:</strong> ${r.fechaLlegada}`;
+  document.getElementById('infoEditar').innerHTML = `<strong>🛏️ Hab. ${r.habitacion}</strong> · ${r.tipoHab}<br><strong>👤</strong> ${r.nombre} (DNI: ${r.dni})<br><strong>📅</strong> ${r.fechaLlegada}`;
   document.getElementById('editMonto').value = r.monto;
+  document.getElementById('editEstadoPago').value = r.estadoPago || 'Pendiente';
   document.getElementById('editMetodo').value = r.metodo;
   document.getElementById('editOperacion').value = r.operacion || '';
   document.getElementById('editObservacion').value = r.observacion || '';
@@ -1033,22 +899,33 @@ function guardarEdicion() {
   const r = registros.find(x => x.id === idEditarActual); if (!r) return;
   const nuevoMonto = parseFloat(document.getElementById('editMonto').value);
   if (isNaN(nuevoMonto) || nuevoMonto < 0) return alert('⚠️ Monto inválido.');
-  r.monto = nuevoMonto; r.metodo = document.getElementById('editMetodo').value; r.operacion = document.getElementById('editOperacion').value; r.observacion = document.getElementById('editObservacion').value;
+  r.monto = nuevoMonto;
+  r.estadoPago = document.getElementById('editEstadoPago').value;
+  r.metodo = document.getElementById('editMetodo').value;
+  r.operacion = document.getElementById('editOperacion').value;
+  r.observacion = document.getElementById('editObservacion').value;
+  if (r.estadoPago === 'Pagado') r.montoPagado = nuevoMonto;
   localStorage.setItem('hotel_registros', JSON.stringify(registros));
-  cerrarModalEditar(); renderizar(); calcularCuadre();
-  alert('✅ Registro actualizado correctamente.');
+  cerrarModalEditar(); renderizar(); calcularCuadre(); renderizarDeudas();
+  alert('✅ Registro actualizado.');
 }
 
 function cerrarModalEditar() { document.getElementById('modalEditar').classList.remove('active'); idEditarActual = null; }
 
+// ===== TABLA =====
 function eliminar(id) {
-  if (!confirm('¿Está seguro de eliminar este registro?\nEsta acción no se puede deshacer.')) return;
+  if (!confirm('¿Eliminar este registro?')) return;
   registros = registros.filter(r => r.id !== id);
   localStorage.setItem('hotel_registros', JSON.stringify(registros));
-  renderizar(); calcularCuadre(); renderizarMapaHabitaciones(); actualizarBotonReabrir();
+  renderizar(); calcularCuadre(); renderizarMapaHabitaciones(); renderizarDeudas(); actualizarBotonReabrir();
 }
 
-function filtrar(tipo) { filtroActual = tipo; document.querySelectorAll('.turno-tabs button').forEach(b => b.classList.remove('active')); document.getElementById('btn-' + tipo).classList.add('active'); renderizar(); }
+function filtrar(tipo) {
+  filtroActual = tipo;
+  document.querySelectorAll('.turno-tabs button').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + tipo).classList.add('active');
+  renderizar();
+}
 
 function formatFechaLarga(f, h) { if (!f) return '-'; const d = new Date(f + 'T' + (h || '00:00')); return d.toLocaleDateString('es-PE', {day:'2-digit', month:'short'}) + ' · ' + (h || ''); }
 function calcularNoches(r) { if (!r.fechaSalida) return '-'; const l = new Date(r.fechaLlegada + 'T' + (r.horaLlegada || '00:00')); const s = new Date(r.fechaSalida + 'T' + r.horaSalida); return Math.max(1, Math.ceil((s - l) / (1000*60*60) / 24)); }
@@ -1059,39 +936,78 @@ function renderizar() {
   if (filtroActual === 'Día' || filtroActual === 'Noche') lista = lista.filter(r => r.turno === filtroActual);
   if (filtroActual === 'ocupadas') lista = lista.filter(r => r.estado === 'Ocupada');
   if (filtroActual === 'limpieza') lista = lista.filter(r => r.estado === 'Limpieza');
+  if (filtroActual === 'pendientes') lista = lista.filter(r => r.estadoPago !== 'Pagado');
   
-  cuerpo.innerHTML = lista.map(r => `
-    <tr class="${r.turno === 'Día' ? 'dia' : 'noche'} ${r.estado === 'Ocupada' ? 'ocupada' : r.estado === 'Limpieza' ? 'limpieza' : 'desocupada'}">
+  cuerpo.innerHTML = lista.map(r => {
+    const badgePago = r.estadoPago === 'Pagado' ? '<span class="badge badge-pagado">✅ Pagado</span>' : r.estadoPago === 'Parcial' ? '<span class="badge badge-parcial">💰 Parcial</span>' : '<span class="badge badge-pendiente">⏳ Pendiente</span>';
+    const saldo = r.monto - (r.montoPagado || 0);
+    const claseFila = r.estadoPago !== 'Pagado' ? 'pendiente' : '';
+    return `
+    <tr class="${r.turno === 'Día' ? 'dia' : 'noche'} ${r.estado === 'Ocupada' ? 'ocupada' : r.estado === 'Limpieza' ? 'limpieza' : 'desocupada'} ${claseFila}">
       <td><strong>${r.habitacion}</strong></td><td>${r.tipoHab}</td><td>${r.dni}</td><td>${r.nombre}</td>
       <td>${formatFechaLarga(r.fechaLlegada, r.horaLlegada)}</td>
-      <td>${r.fechaSalida ? formatFechaLarga(r.fechaSalida, r.horaSalida) : '<span class="badge badge-ocupada">🛏️ En habitación</span>'}</td>
-      <td>${calcularNoches(r)}</td><td><strong>S/. ${r.monto.toFixed(2)}</strong></td><td>${r.operacion || '-'}</td>
+      <td>${r.fechaSalida ? formatFechaLarga(r.fechaSalida, r.horaSalida) : '<span class="badge badge-ocupada">🛏️</span>'}</td>
+      <td>${calcularNoches(r)}</td><td><strong>S/. ${r.monto.toFixed(2)}</strong></td>
+      <td>${badgePago}</td>
+      <td>${r.fechaPago ? formatFechaLarga(r.fechaPago, r.horaPago) : '-'}</td>
+      <td><span class="badge badge-${(r.metodo||'').toLowerCase()}">${r.metodo || '-'}</span></td>
+      <td>${r.operacion || '-'}</td>
       <td><span class="badge badge-${r.turno.toLowerCase()}">${r.turno}</span></td>
-      <td><span class="badge badge-${r.metodo.toLowerCase()}">${r.metodo}</span></td>
       <td>${r.observacion || '-'}</td>
       <td class="acciones">
-        ${r.estado === 'Ocupada' ? `<button class="small out-btn" onclick="abrirModalSalida(${r.id})">🚪 Salida</button>` : r.estado === 'Limpieza' ? `<button class="small warning" onclick="marcarLimpiezaLista(${r.id})">🧹 Lista</button>` : ''}
-        ${modoEdicion ? `<button class="small edit-btn" onclick="abrirModalEditar(${r.id})">✏️ Editar</button>` : ''}
+        ${r.estado === 'Ocupada' ? `<button class="small out-btn" onclick="abrirModalSalida(${r.id})">🚪</button>` : r.estado === 'Limpieza' ? `<button class="small warning" onclick="marcarLimpiezaLista(${r.id})">🧹</button>` : ''}
+        ${r.estadoPago !== 'Pagado' ? `<button class="small pago-btn" onclick="abrirModalPago(${r.id})">💰</button>` : ''}
+        ${modoEdicion ? `<button class="small edit-btn" onclick="abrirModalEditar(${r.id})">✏️</button>` : ''}
         <button class="small danger" onclick="eliminar(${r.id})">🗑️</button>
       </td>
-    </tr>
-  `).join('');
+    </tr>`;
+  }).join('');
   
-  if (lista.length === 0) cuerpo.innerHTML = '<tr><td colspan="13" style="text-align:center;padding:30px;color:#95a5a6;font-style:italic;">No hay registros para este día</td></tr>';
+  if (lista.length === 0) cuerpo.innerHTML = '<tr><td colspan="15" style="text-align:center;padding:30px;color:#95a5a6;font-style:italic;">Sin registros</td></tr>';
   
   const ocupadas = lista.filter(r => r.estado === 'Ocupada').length;
   const salidas = lista.filter(r => r.estado === 'Limpieza' || r.estado === 'Desocupada').length;
-  document.getElementById('contenidoResumen').innerHTML = `<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:15px;"><div><strong>🛏️ Huéspedes registrados:</strong> ${lista.length}</div><div><strong>🟠 Aún ocupados:</strong> ${ocupadas}</div><div><strong>🚪 Salieron:</strong> ${salidas}</div></div>`;
+  const pendientes = lista.filter(r => r.estadoPago !== 'Pagado').length;
+  document.getElementById('contenidoResumen').innerHTML = `<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:15px;"><div><strong>🛏️ Registrados:</strong> ${lista.length}</div><div><strong>🟠 Ocupados:</strong> ${ocupadas}</div><div><strong>🚪 Salieron:</strong> ${salidas}</div><div><strong>⏳ Pendientes:</strong> ${pendientes}</div></div>`;
 }
 
+// ===== DEUDAS =====
+function renderizarDeudas() {
+  const deudores = registros.filter(r => r.estadoPago !== 'Pagado' && r.monto > 0);
+  let totalDeuda = 0;
+  
+  document.getElementById('cuerpoDeudas').innerHTML = deudores.map(r => {
+    const pagado = r.montoPagado || 0;
+    const saldo = r.monto - pagado;
+    totalDeuda += saldo;
+    return `<tr>
+      <td><strong>${r.habitacion}</strong></td><td>${r.nombre}</td><td>${r.dni}</td>
+      <td>S/. ${r.monto.toFixed(2)}</td><td>S/. ${pagado.toFixed(2)}</td>
+      <td><strong style="color:var(--rojo);">S/. ${saldo.toFixed(2)}</strong></td>
+      <td>${formatFechaLarga(r.fechaLlegada, r.horaLlegada)}</td>
+      <td><button class="small pago-btn" onclick="abrirModalPago(${r.id})">💰 Cobrar</button></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="8" style="text-align:center;padding:20px;color:#27ae60;">✅ No hay cuentas pendientes</td></tr>';
+  
+  document.getElementById('totalDeuda').textContent = 'S/. ' + totalDeuda.toFixed(2);
+}
+
+// ===== CUADRE =====
 function calcularCuadre() {
   const d = new Date(fechaVistaActual); const ayer = new Date(d); ayer.setDate(ayer.getDate() - 1); const ayerStr = ayer.toISOString().split('T')[0];
   const cierreAyer = cierres[ayerStr]; const saldoInicial = cierreAyer ? cierreAyer.efectivoCaja : 0;
-  const registrosDia = registros.filter(r => r.diaRegistro === fechaVistaActual);
-  const yape = registrosDia.filter(r => r.metodo === 'Yape').reduce((s,r) => s+r.monto, 0);
-  const tarjeta = registrosDia.filter(r => r.metodo === 'Tarjeta').reduce((s,r) => s+r.monto, 0);
-  const efectivo = registrosDia.filter(r => r.metodo === 'Efectivo').reduce((s,r) => s+r.monto, 0);
+  
+  // Ingresos del día (solo pagos realizados HOY)
+  const pagosHoy = registros.filter(r => r.fechaPago === fechaVistaActual && r.estadoPago !== 'Pendiente');
+  const yape = pagosHoy.filter(r => r.metodo === 'Yape').reduce((s,r) => s + (r.montoPagado || r.monto), 0);
+  const tarjeta = pagosHoy.filter(r => r.metodo === 'Tarjeta').reduce((s,r) => s + (r.montoPagado || r.monto), 0);
+  const efectivo = pagosHoy.filter(r => r.metodo === 'Efectivo').reduce((s,r) => s + (r.montoPagado || r.monto), 0);
   const total = yape + tarjeta + efectivo;
+  
+  // Pendientes del día
+  const registrosDia = registros.filter(r => r.diaRegistro === fechaVistaActual);
+  const pendientes = registrosDia.filter(r => r.estadoPago !== 'Pagado').reduce((s,r) => s + (r.monto - (r.montoPagado || 0)), 0);
+  
   const gastosDia = gastos.filter(g => g.dia === fechaVistaActual); const totalGastos = gastosDia.reduce((s,g) => s+g.monto, 0);
   const efectivoCaja = saldoInicial + efectivo - totalGastos;
   
@@ -1100,13 +1016,12 @@ function calcularCuadre() {
   document.getElementById('totalTarjeta').textContent = 'S/. ' + tarjeta.toFixed(2);
   document.getElementById('totalEfectivo').textContent = 'S/. ' + efectivo.toFixed(2);
   document.getElementById('totalGeneral').textContent = 'S/. ' + total.toFixed(2);
+  document.getElementById('totalPendiente').textContent = 'S/. ' + pendientes.toFixed(2);
   document.getElementById('efectivoCaja').textContent = 'S/. ' + efectivoCaja.toFixed(2);
   document.getElementById('totalGastos').textContent = 'S/. ' + totalGastos.toFixed(2);
   
   const cierreHoy = cierres[fechaVistaActual];
-  const estadoEl = document.getElementById('estadoCaja');
-  if (cierreHoy) estadoEl.innerHTML = `<span class="badge badge-cerrado">🔒 Cerrada · ${cierreHoy.horaCierre || ''}</span>`;
-  else estadoEl.innerHTML = '<span class="badge badge-efectivo">🔓 Caja Abierta</span>';
+  document.getElementById('estadoCaja').innerHTML = cierreHoy ? `<span class="badge badge-cerrado">🔒 Cerrada</span>` : '<span class="badge badge-efectivo">🔓 Abierta</span>';
 }
 
 function actualizarBotonReabrir() {
@@ -1118,76 +1033,73 @@ function actualizarBotonReabrir() {
 
 function reabrirCaja() {
   const cierreHoy = cierres[fechaVistaActual]; if (!cierreHoy) return;
-  if (!confirm(`⚠️ ¿Reabrir la caja del día ${fechaVistaActual}?\n\nEsto permitirá editar registros, agregar nuevos y modificar gastos.\nAl terminar, deberá cerrar la caja nuevamente.`)) return;
+  if (!confirm(`⚠️ ¿Reabrir caja del ${fechaVistaActual}?\n\nPermitirá editar registros y agregar pagos.`)) return;
   modoEdicion = true; renderizar(); actualizarBotonReabrir();
-  alert(`🔓 Caja del ${fechaVistaActual} reabierta en modo edición.\n\nAhora puede:\n• Editar registros con el botón ✏️\n• Agregar nuevos check-ins\n• Modificar gastos\n\nNo olvide CERRAR LA CAJA al terminar.`);
+  alert(`🔓 Caja reabierta. No olvide CERRARLA al terminar.`);
 }
+function cancelarEdicion() { if (!confirm('¿Cancelar edición?')) return; modoEdicion = false; renderizar(); actualizarBotonReabrir(); }
 
-function cancelarEdicion() { if (!confirm('¿Cancelar el modo edición? Los cambios no guardados se perderán.')) return; modoEdicion = false; renderizar(); actualizarBotonReabrir(); }
-
+// ===== GASTOS =====
 function agregarGasto() {
   const desc = document.getElementById('descGasto').value.trim(); const monto = parseFloat(document.getElementById('montoGasto').value);
-  if (!desc || !monto) return alert('⚠️ Complete descripción y monto del gasto.');
+  if (!desc || !monto) return alert('⚠️ Complete descripción y monto.');
   gastos.push({id: Date.now(), desc, monto, dia: fechaVistaActual});
   localStorage.setItem('hotel_gastos', JSON.stringify(gastos));
   document.getElementById('descGasto').value = ''; document.getElementById('montoGasto').value = '';
   renderizarGastos(); calcularCuadre();
 }
-function eliminarGasto(id) { if (!confirm('¿Eliminar este gasto?')) return; gastos = gastos.filter(g => g.id !== id); localStorage.setItem('hotel_gastos', JSON.stringify(gastos)); renderizarGastos(); calcularCuadre(); }
+function eliminarGasto(id) { if (!confirm('¿Eliminar gasto?')) return; gastos = gastos.filter(g => g.id !== id); localStorage.setItem('hotel_gastos', JSON.stringify(gastos)); renderizarGastos(); calcularCuadre(); }
 function renderizarGastos() {
   const gastosDia = gastos.filter(g => g.dia === fechaVistaActual);
-  document.getElementById('cuerpoGastos').innerHTML = gastosDia.map(g => `<tr><td>${g.desc}</td><td><strong>S/. ${g.monto.toFixed(2)}</strong></td><td><button class="small danger" onclick="eliminarGasto(${g.id})">🗑️</button></td></tr>`).join('') || '<tr><td colspan="3" style="text-align:center;padding:20px;color:#95a5a6;font-style:italic;">Sin gastos registrados</td></tr>';
+  document.getElementById('cuerpoGastos').innerHTML = gastosDia.map(g => `<tr><td>${g.desc}</td><td><strong>S/. ${g.monto.toFixed(2)}</strong></td><td><button class="small danger" onclick="eliminarGasto(${g.id})">🗑️</button></td></tr>`).join('') || '<tr><td colspan="3" style="text-align:center;padding:20px;color:#95a5a6;">Sin gastos</td></tr>';
 }
 
+// ===== CIERRE =====
 function cerrarCaja() {
   const cierreHoy = cierres[fechaVistaActual];
   if (cierreHoy && modoEdicion) {
     const d = new Date(fechaVistaActual); const ayer = new Date(d); ayer.setDate(ayer.getDate() - 1); const ayerStr = ayer.toISOString().split('T')[0];
     const cierreAyer = cierres[ayerStr]; const saldoInicial = cierreAyer ? cierreAyer.efectivoCaja : 0;
-    const registrosDia = registros.filter(r => r.diaRegistro === fechaVistaActual);
-    const efectivo = registrosDia.filter(r => r.metodo === 'Efectivo').reduce((s,r) => s+r.monto, 0);
+    const pagosHoy = registros.filter(r => r.fechaPago === fechaVistaActual && r.metodo === 'Efectivo');
+    const efectivo = pagosHoy.reduce((s,r) => s + (r.montoPagado || r.monto), 0);
     const gastosDia = gastos.filter(g => g.dia === fechaVistaActual); const totalGastos = gastosDia.reduce((s,g) => s+g.monto, 0);
     const efectivoCaja = saldoInicial + efectivo - totalGastos;
-    if (!confirm(`🔒 ¿Confirmar RE-CIERRE de caja del ${fechaVistaActual}?\n\n💵 Nuevo efectivo en caja: S/. ${efectivoCaja.toFixed(2)}`)) return;
+    if (!confirm(`🔒 ¿Re-cerrar caja?\n💵 Efectivo: S/. ${efectivoCaja.toFixed(2)}`)) return;
     cierres[fechaVistaActual] = { fecha: fechaVistaActual, saldoInicial, efectivoCobrado: efectivo, totalGastos, efectivoCaja, horaCierre: new Date().toLocaleString('es-PE'), reCierre: true };
     localStorage.setItem('hotel_cierres', JSON.stringify(cierres));
     modoEdicion = false; calcularCuadre(); actualizarBotonReabrir();
-    alert(`✅ Caja re-cerrada exitosamente.\n💵 Efectivo en caja: S/. ${efectivoCaja.toFixed(2)}`);
+    alert(`✅ Caja re-cerrada. Efectivo: S/. ${efectivoCaja.toFixed(2)}`);
     return;
   }
-  if (cierreHoy) { if (!confirm('La caja de este día ya fue cerrada. ¿Desea reabrirla para editar?')) return; delete cierres[fechaVistaActual]; localStorage.setItem('hotel_cierres', JSON.stringify(cierres)); calcularCuadre(); actualizarBotonReabrir(); alert('🔓 Caja reabierta.'); return; }
+  if (cierreHoy) { if (!confirm('¿Reabrir caja?')) return; delete cierres[fechaVistaActual]; localStorage.setItem('hotel_cierres', JSON.stringify(cierres)); calcularCuadre(); actualizarBotonReabrir(); alert('🔓 Caja reabierta.'); return; }
   const hoy = new Date().toISOString().split('T')[0];
-  if (fechaVistaActual > hoy) { alert('⚠️ No puede cerrar caja de un día futuro.'); return; }
+  if (fechaVistaActual > hoy) { alert('⚠️ No puede cerrar caja de día futuro.'); return; }
   const d = new Date(fechaVistaActual); const ayer = new Date(d); ayer.setDate(ayer.getDate() - 1); const ayerStr = ayer.toISOString().split('T')[0];
   const cierreAyer = cierres[ayerStr]; const saldoInicial = cierreAyer ? cierreAyer.efectivoCaja : 0;
-  const registrosDia = registros.filter(r => r.diaRegistro === fechaVistaActual);
-  const efectivo = registrosDia.filter(r => r.metodo === 'Efectivo').reduce((s,r) => s+r.monto, 0);
+  const pagosHoy = registros.filter(r => r.fechaPago === fechaVistaActual && r.metodo === 'Efectivo');
+  const efectivo = pagosHoy.reduce((s,r) => s + (r.montoPagado || r.monto), 0);
   const gastosDia = gastos.filter(g => g.dia === fechaVistaActual); const totalGastos = gastosDia.reduce((s,g) => s+g.monto, 0);
   const efectivoCaja = saldoInicial + efectivo - totalGastos;
-  if (!confirm(`🔒 ¿Confirmar cierre de caja del ${fechaVistaActual}?\n\n📊 Resumen:\n• Saldo inicial: S/. ${saldoInicial.toFixed(2)}\n• Efectivo cobrado: S/. ${efectivo.toFixed(2)}\n• Gastos: S/. ${totalGastos.toFixed(2)}\n\n💵 Efectivo en caja: S/. ${efectivoCaja.toFixed(2)}`)) return;
-  cierres[fechaVistaActual] = { fecha: fechaVistaActual, saldoInicial, efectivoCobrado: efectivo, totalGastos, efectivoCaja, horaCierre: new Date().toLocaleString('es-PE') };
+  const pendientes = registros.filter(r => r.diaRegistro === fechaVistaActual && r.estadoPago !== 'Pagado').reduce((s,r) => s + (r.monto - (r.montoPagado || 0)), 0);
+  if (!confirm(`🔒 ¿Cerrar caja del ${fechaVistaActual}?\n\n📊 Resumen:\n• Saldo inicial: S/. ${saldoInicial.toFixed(2)}\n• Efectivo cobrado: S/. ${efectivo.toFixed(2)}\n• Gastos: S/. ${totalGastos.toFixed(2)}\n• ⚠️ Pendiente por cobrar: S/. ${pendientes.toFixed(2)}\n\n💵 Efectivo en caja: S/. ${efectivoCaja.toFixed(2)}`)) return;
+  cierres[fechaVistaActual] = { fecha: fechaVistaActual, saldoInicial, efectivoCobrado: efectivo, totalGastos, efectivoCaja, horaCierre: new Date().toLocaleString('es-PE'), pendientes };
   localStorage.setItem('hotel_cierres', JSON.stringify(cierres));
   calcularCuadre(); actualizarBotonReabrir();
-  alert(`✅ Caja cerrada exitosamente.\n💵 Efectivo en caja: S/. ${efectivoCaja.toFixed(2)}\n📅 Se transfiere al día siguiente.`);
+  alert(`✅ Caja cerrada.\n💵 Efectivo: S/. ${efectivoCaja.toFixed(2)}\n⚠️ Pendiente: S/. ${pendientes.toFixed(2)}`);
 }
 
-// ===== INICIALIZACIÓN =====
+// ===== INIT =====
 function inicializarSistema() {
   actualizarReloj();
   document.getElementById('fechaVista').value = fechaVistaActual;
   document.getElementById('fechaLlegada').value = fechaVistaActual;
   document.getElementById('horaLlegada').value = new Date().toTimeString().slice(0,5);
   renderizarMapaHabitaciones();
-  renderizar(); renderizarGastos(); calcularCuadre(); actualizarBotonReabrir();
+  renderizar(); renderizarGastos(); calcularCuadre(); renderizarDeudas(); actualizarBotonReabrir();
 }
 
-// Verificar sesión al cargar
 verificarSesion();
-
-// Focus en usuario al cargar
-if (!usuarioLogueado) {
-  setTimeout(() => document.getElementById('loginUsuario').focus(), 100);
-}
+if (!usuarioLogueado) setTimeout(() => document.getElementById('loginUsuario').focus(), 100);
 </script>
 </body>
 </html>
