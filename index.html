@@ -68,7 +68,6 @@
   button.warning { background: var(--dorado); color: var(--verde-oscuro); font-weight: 600; }
   button.secondary { background: white; color: var(--verde); border: 1px solid var(--verde); }
   button.small { padding: 7px 12px; font-size: 12px; }
-  button.api-btn { background: var(--morado); }
   button.out-btn { background: var(--verde-claro); }
   button.close-btn { background: var(--rojo); font-size: 15px; padding: 14px 28px; font-weight: 600; }
   button.edit-btn { background: var(--azul); }
@@ -181,6 +180,7 @@
 </head>
 <body>
 
+<!-- LOGIN -->
 <div class="login-screen" id="loginScreen">
   <div class="login-box">
     <div class="login-logo"><div class="letra">M</div></div>
@@ -195,6 +195,7 @@
   </div>
 </div>
 
+<!-- SISTEMA -->
 <div class="container" id="sistemaPrincipal" style="display:none;">
   <div class="header">
     <button class="btn-cerrar-sesion" onclick="cerrarSesion()">🚪 Salir</button>
@@ -224,6 +225,7 @@
     </div>
   </div>
 
+  <!-- MAPA -->
   <div class="seccion">
     <h2 class="titulo-seccion"><span class="icono">🗺️</span>Mapa de Habitaciones</h2>
     <div class="panel-habitaciones">
@@ -239,6 +241,7 @@
     </div>
   </div>
 
+  <!-- NAVEGACIÓN -->
   <div class="seccion">
     <h2 class="titulo-seccion"><span class="icono">📅</span>Navegación por Días</h2>
     <div class="selector-dia">
@@ -252,20 +255,26 @@
     </div>
   </div>
 
+  <!-- CONFIGURACIÓN -->
   <div class="seccion">
     <h2 class="titulo-seccion"><span class="icono">⚙️</span>Configuración Inicial</h2>
     <div class="saldo-inicial-box">
       <h3>💵 Saldo Inicial en Caja (Manual)</h3>
-      <p style="margin-bottom:15px; color:var(--gris-texto);">Si es la primera vez que usas el sistema o necesitas ajustar el efectivo en caja, ingrésalo aquí. Este monto se usará como base para el cuadre del día.</p>
+      <p style="margin-bottom:15px; color:var(--gris-texto);">Si es la primera vez que usas el sistema, ingresa aquí el efectivo que tienes en caja. Este monto será la base del cuadre del día.</p>
       <div class="input-saldo">
         <label style="font-weight:600; color:var(--verde);">Efectivo en caja hoy:</label>
         <input type="number" id="saldoManual" step="0.01" placeholder="0.00">
         <button class="success" onclick="guardarSaldoManual()">💾 Guardar Saldo</button>
         <span id="saldoManualActual" style="font-weight:700; color:var(--verde); font-size:18px;"></span>
       </div>
+      <div style="margin-top:20px; padding-top:15px; border-top:1px dashed var(--dorado);">
+        <button class="danger" onclick="borrarTodo()">🗑️ BORRAR TODOS LOS DATOS (Empezar de cero)</button>
+        <small style="display:block; margin-top:8px; color:var(--gris-texto);">Elimina huéspedes, pagos, gastos y cierres de la nube. ⚠️ No se puede deshacer.</small>
+      </div>
     </div>
   </div>
 
+  <!-- CHECK-IN -->
   <div class="seccion">
     <h2 class="titulo-seccion"><span class="icono">📝</span>Registro de Check-In</h2>
     <div class="form-grid">
@@ -292,20 +301,20 @@
       <div><label>Monto (S/.)</label><input type="number" id="monto" step="0.01" placeholder="0.00"></div>
       <div><label>Estado de Pago</label>
         <select id="estadoPago" onchange="toggleFechaPago()">
-          <option value="Pagado">✅ Pagado</option>
-          <option value="Pendiente">⏳ Pendiente</option>
-          <option value="Parcial">💰 Parcial</option>
+          <option value="Pagado">✅ Pagado (ahora)</option>
+          <option value="Pendiente">⏳ Pendiente (pagará después)</option>
+          <option value="Parcial">💰 Pago Parcial</option>
         </select>
       </div>
-      <div id="campoFechaPago" style="display:none;"><label>📅 Fecha Pago</label><input type="date" id="fechaPago"></div>
-      <div id="campoHoraPago" style="display:none;"><label>🕐 Hora Pago</label><input type="time" id="horaPago"></div>
-      <div id="campoMetodoPago" style="display:none;"><label>Método Pago</label>
+      <div><label>Método de Pago</label>
         <select id="metodoPago">
           <option value="Efectivo">💵 Efectivo</option>
           <option value="Yape">📱 Yape</option>
           <option value="Tarjeta">💳 Tarjeta</option>
         </select>
       </div>
+      <div id="campoFechaPago" style="display:none;"><label>📅 Fecha Pago</label><input type="date" id="fechaPago"></div>
+      <div id="campoHoraPago" style="display:none;"><label>🕐 Hora Pago</label><input type="time" id="horaPago"></div>
       <div id="campoMontoParcial" style="display:none;"><label>Monto Pagado</label><input type="number" id="montoParcial" step="0.01" placeholder="0.00"></div>
       <div><label>N° Operación</label><input type="text" id="operacion" placeholder="Código"></div>
       <div><label>Turno</label><select id="turno"><option value="Día">☀️ Día</option><option value="Noche">🌙 Noche</option></select></div>
@@ -318,6 +327,7 @@
     </div>
   </div>
 
+  <!-- CUENTAS POR COBRAR -->
   <div class="seccion">
     <h2 class="titulo-seccion"><span class="icono">💸</span>Cuentas por Cobrar</h2>
     <div class="cuentas-cobrar">
@@ -329,6 +339,7 @@
     </div>
   </div>
 
+  <!-- HUÉSPEDES -->
   <div class="seccion">
     <h2 class="titulo-seccion"><span class="icono">📋</span>Registro de Huéspedes</h2>
     <div class="turno-tabs">
@@ -349,6 +360,7 @@
     </div>
   </div>
 
+  <!-- CUADRE -->
   <div class="seccion">
     <h2 class="titulo-seccion"><span class="icono">💰</span>Cuadre de Caja</h2>
     <div class="cuadre">
@@ -362,6 +374,7 @@
     </div>
   </div>
 
+  <!-- GASTOS -->
   <div class="seccion">
     <h2 class="titulo-seccion"><span class="icono">💸</span>Gastos del Día</h2>
     <div class="gastos">
@@ -379,6 +392,7 @@
     </div>
   </div>
 
+  <!-- CIERRE -->
   <div class="seccion">
     <div class="cierre-caja">
       <h3>🔒 Cierre de Caja</h3>
@@ -392,6 +406,7 @@
   </div>
 </div>
 
+<!-- MODAL SALIDA -->
 <div class="modal-overlay" id="modalSalida">
   <div class="modal">
     <h3>🚪 Registrar Salida</h3>
@@ -408,6 +423,7 @@
   </div>
 </div>
 
+<!-- MODAL EXTENDER -->
 <div class="modal-overlay" id="modalExtender">
   <div class="modal">
     <h3>➕ Extender Estadía</h3>
@@ -429,6 +445,7 @@
   </div>
 </div>
 
+<!-- MODAL PAGO -->
 <div class="modal-overlay" id="modalPago">
   <div class="modal">
     <h3>💰 Registrar Pago</h3>
@@ -451,6 +468,7 @@
   </div>
 </div>
 
+<!-- MODAL EDITAR -->
 <div class="modal-overlay" id="modalEditar">
   <div class="modal">
     <h3>✏️ Editar Registro</h3>
@@ -478,9 +496,9 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getFirestore, collection, doc, onSnapshot, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { getFirestore, collection, doc, onSnapshot, getDocs, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-// 🔥 CREDENCIALES DE FIREBASE - YA INTEGRADAS
+// 🔥 CREDENCIALES FIREBASE (HOTEL MARACUYÁ)
 const firebaseConfig = {
   apiKey: "AIzaSyCh6H9I1TM0AbctTPF55YpdJ9l5JxwlHPY",
   authDomain: "hotel-maracuya-c200e.firebaseapp.com",
@@ -506,6 +524,9 @@ try {
   document.getElementById('firebaseStatus').textContent = '❌ Error de conexión';
 }
 
+// ==========================================
+// CONFIGURACIÓN
+// ==========================================
 const USUARIOS = { 'RODRIGO': 'RODRIGO' };
 
 const CONFIG_HABITACIONES = {
@@ -514,9 +535,6 @@ const CONFIG_HABITACIONES = {
   '3': { '301': 'Matrimonial', '302': 'Matrimonial', '303': 'Básica', '304': 'Triple', '305': 'Doble', '307': 'Doble', '306': 'Triple', '308': 'Triple', '309': 'Triple' },
   '4': { '403': 'Matrimonial', '405': 'Básica', '401': 'Doble', '402': 'Suite', '404': 'Suite', '406': 'Suite', '407': 'Básica' }
 };
-
-const API_TOKEN = 'TU_TOKEN_AQUI';
-const API_URL = 'https://apis.net.pe/api/consulta-dni-api?dni=';
 
 let registros = [];
 let gastos = [];
@@ -531,6 +549,9 @@ let fechaVistaActual = new Date().toISOString().split('T')[0];
 let modoEdicion = false;
 let usuarioLogueado = null;
 
+// ==========================================
+// SINCRONIZACIÓN FIREBASE (DATOS COMPARTIDOS)
+// ==========================================
 function sincronizarDatos() {
   if (!usarFirebase) {
     registros = JSON.parse(localStorage.getItem('hotel_registros') || '[]');
@@ -564,7 +585,7 @@ async function guardarEnFirebase(coleccion, id, data) {
     localStorage.setItem('hotel_' + coleccion, JSON.stringify(coleccion === 'cierres' ? cierres : (coleccion === 'gastos' ? gastos : registros)));
     return;
   }
-  try { await setDoc(doc(db, coleccion, String(id)), data); } catch(e) { console.error("Error guardando:", e); }
+  try { await setDoc(doc(db, coleccion, String(id)), data); } catch(e) { console.error("Error guardando:", e); alert('⚠️ Error al guardar en la nube: ' + e.message); }
 }
 async function eliminarDeFirebase(coleccion, id) {
   if (!usarFirebase) {
@@ -574,6 +595,9 @@ async function eliminarDeFirebase(coleccion, id) {
   try { await deleteDoc(doc(db, coleccion, String(id))); } catch(e) { console.error("Error eliminando:", e); }
 }
 
+// ==========================================
+// LOGIN
+// ==========================================
 window.iniciarSesion = function() {
   const usuario = document.getElementById('loginUsuario').value.trim().toUpperCase();
   const password = document.getElementById('loginPassword').value;
@@ -614,6 +638,9 @@ function verificarSesion() {
   }
 }
 
+// ==========================================
+// RELOJ Y LOGO
+// ==========================================
 function actualizarReloj() {
   const ahora = new Date();
   document.getElementById('fechaActual').textContent = ahora.toLocaleDateString('es-PE', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
@@ -631,6 +658,9 @@ function mostrarLogo(src) { document.getElementById('logoDisplay').innerHTML = `
 const logoGuardado = localStorage.getItem('hotel_logo');
 if (logoGuardado) mostrarLogo(logoGuardado);
 
+// ==========================================
+// SALDO MANUAL Y BORRADO TOTAL
+// ==========================================
 window.guardarSaldoManual = function() {
   const monto = parseFloat(document.getElementById('saldoManual').value);
   if (isNaN(monto) || monto < 0) return alert('⚠️ Ingrese un monto válido.');
@@ -646,15 +676,41 @@ function cargarSaldoManual() {
   document.getElementById('saldoManualActual').textContent = saldo ? '💵 Saldo actual: S/. ' + saldo.toFixed(2) : '';
 }
 
+window.borrarTodo = async function() {
+  if (!confirm('⚠️ ¿Borrar TODOS los datos?\n\nSe eliminarán: huéspedes, pagos, gastos y cierres.\nEsta acción NO se puede deshacer.')) return;
+  if (!confirm('🚨 ÚLTIMA CONFIRMACIÓN:\n¿Está 100% seguro de borrar todo?')) return;
+  try {
+    if (usarFirebase) {
+      for (const col of ['registros','gastos','cierres']) {
+        const snap = await getDocs(collection(db, col));
+        for (const d of snap.docs) await deleteDoc(d.ref);
+      }
+    }
+    registros = []; gastos = []; cierres = {}; saldosManuales = {};
+    localStorage.removeItem('hotel_registros');
+    localStorage.removeItem('hotel_gastos');
+    localStorage.removeItem('hotel_cierres');
+    localStorage.setItem('hotel_saldos_manuales', JSON.stringify(saldosManuales));
+    cargarSaldoManual();
+    renderizar(); renderizarGastos(); calcularCuadre(); renderizarMapaHabitaciones(); renderizarDeudas(); actualizarBotonReabrir();
+    alert('✅ Todos los datos han sido borrados. Sistema limpio y listo para usar.');
+  } catch(e) { alert('❌ Error al borrar: ' + e.message); }
+};
+
+// ==========================================
+// TOGGLE ESTADO DE PAGO (CORREGIDO)
+// ==========================================
 window.toggleFechaPago = function() {
   const estado = document.getElementById('estadoPago').value;
   const mostrar = estado !== 'Pagado';
   document.getElementById('campoFechaPago').style.display = mostrar ? 'block' : 'none';
   document.getElementById('campoHoraPago').style.display = mostrar ? 'block' : 'none';
-  document.getElementById('campoMetodoPago').style.display = mostrar ? 'block' : 'none';
   document.getElementById('campoMontoParcial').style.display = estado === 'Parcial' ? 'block' : 'none';
 };
 
+// ==========================================
+// HABITACIONES
+// ==========================================
 function getEstadoHabitacion(numHab) {
   const reg = registros.find(r => r.habitacion === numHab && (r.estado === 'Ocupada' || r.estado === 'Limpieza' || r.estado === 'Extendida'));
   return reg ? { estado: reg.estado, registro: reg } : { estado: 'Disponible', registro: null };
@@ -703,6 +759,7 @@ function autoHora(idFecha, idHora) {
   const fecha = document.getElementById(idFecha).value;
   if (fecha) document.getElementById(idHora).value = new Date().toTimeString().slice(0,5);
 }
+
 window.cambiarDia = function() {
   fechaVistaActual = document.getElementById('fechaVista').value;
   if (modoEdicion && !cierres[fechaVistaActual]) cancelarEdicion();
@@ -712,17 +769,16 @@ window.cambiarDia = function() {
 window.irAHoy = function() { fechaVistaActual = new Date().toISOString().split('T')[0]; document.getElementById('fechaVista').value = fechaVistaActual; cambiarDia(); };
 window.irAyer = function() { const d = new Date(fechaVistaActual); d.setDate(d.getDate() - 1); fechaVistaActual = d.toISOString().split('T')[0]; document.getElementById('fechaVista').value = fechaVistaActual; cambiarDia(); };
 window.irManana = function() { const d = new Date(fechaVistaActual); d.setDate(d.getDate() + 1); fechaVistaActual = d.toISOString().split('T')[0]; document.getElementById('fechaVista').value = fechaVistaActual; cambiarDia(); };
-function verificarDNI() { const dni = document.getElementById('dni').value.trim(); if (dni.length === 8 && API_TOKEN !== 'TU_TOKEN_AQUI') consultarAPI(); }
-window.buscarEnEldni = function() { const dni = document.getElementById('dni').value.trim(); if (dni.length === 8) window.open(`https://eldni.com/pe/buscar-datos-por-dni?dni=${dni}`, '_blank'); else alert('⚠️ DNI de 8 dígitos.'); };
-async function consultarAPI() {
-  const dni = document.getElementById('dni').value.trim();
-  if (dni.length !== 8) return alert('⚠️ DNI de 8 dígitos.');
-  if (API_TOKEN === 'TU_TOKEN_AQUI') { window.buscarEnEldni(); return; }
-  try { const r = await fetch(API_URL + dni, { headers: { 'Authorization': `Bearer ${API_TOKEN}` } }); const d = await r.json(); document.getElementById('nombre').value = `${d.nombres||''} ${d.apellidoPaterno||''} ${d.apellidoMaterno||''}`.trim() || d.nombre || ''; } catch(e) { window.buscarEnEldni(); }
-}
 
+function verificarDNI() { const dni = document.getElementById('dni').value.trim(); if (dni.length === 8) buscarEnEldni(); }
+window.buscarEnEldni = function() { const dni = document.getElementById('dni').value.trim(); if (dni.length === 8) window.open(`https://eldni.com/pe/buscar-datos-por-dni?dni=${dni}`, '_blank'); else alert('⚠️ DNI de 8 dígitos.'); };
+
+// ==========================================
+// CHECK-IN (CORREGIDO)
+// ==========================================
 window.guardar = async function() {
   const estadoPago = document.getElementById('estadoPago').value;
+  const montoTotal = parseFloat(document.getElementById('monto').value) || 0;
   const reg = {
     id: Date.now(),
     habitacion: document.getElementById('habitacion').value,
@@ -733,19 +789,19 @@ window.guardar = async function() {
     fechaLlegada: document.getElementById('fechaLlegada').value,
     horaLlegada: document.getElementById('horaLlegada').value,
     fechaSalida: null, horaSalida: null,
-    monto: parseFloat(document.getElementById('monto').value) || 0,
+    monto: montoTotal,
     estadoPago: estadoPago,
     fechaPago: estadoPago === 'Pagado' ? document.getElementById('fechaLlegada').value : document.getElementById('fechaPago').value,
     horaPago: estadoPago === 'Pagado' ? document.getElementById('horaLlegada').value : document.getElementById('horaPago').value,
-    metodo: estadoPago === 'Pagado' ? document.getElementById('metodo').value : document.getElementById('metodoPago').value,
-    montoPagado: estadoPago === 'Parcial' ? (parseFloat(document.getElementById('montoParcial').value) || 0) : (estadoPago === 'Pagado' ? (parseFloat(document.getElementById('monto').value) || 0) : 0),
+    metodo: document.getElementById('metodoPago').value,
+    montoPagado: estadoPago === 'Parcial' ? (parseFloat(document.getElementById('montoParcial').value) || 0) : (estadoPago === 'Pagado' ? montoTotal : 0),
     operacion: document.getElementById('operacion').value,
     turno: document.getElementById('turno').value,
     observacion: document.getElementById('observacion').value,
     estado: 'Ocupada',
     diaRegistro: document.getElementById('fechaLlegada').value,
     diasExtendidos: 0,
-    montoOriginal: parseFloat(document.getElementById('monto').value) || 0
+    montoOriginal: montoTotal
   };
   const { estado } = getEstadoHabitacion(reg.habitacion);
   if (estado === 'Ocupada' || estado === 'Extendida') { if (!confirm(`⚠️ Habitación ${reg.habitacion} OCUPADA. ¿Registrar?`)) return; }
@@ -755,12 +811,17 @@ window.guardar = async function() {
   window.limpiarForm(); renderizar(); calcularCuadre(); renderizarMapaHabitaciones(); renderizarDeudas(); actualizarBotonReabrir();
   alert(`✅ Check-In registrado.\nHab: ${reg.habitacion} (${reg.tipoHab})\nHuésped: ${reg.nombre}\n📱 Cel: ${reg.celular || 'No registrado'}\nPago: ${reg.estadoPago}`);
 };
+
 window.limpiarForm = function() {
   ['habitacion','dni','nombre','celular','fechaLlegada','horaLlegada','monto','operacion','observacion','fechaPago','horaPago','montoParcial'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('estadoPago').value = 'Pagado';
+  document.getElementById('metodoPago').value = 'Efectivo';
   window.toggleFechaPago();
 };
 
+// ==========================================
+// SALIDA
+// ==========================================
 window.abrirModalSalida = function(id) {
   const r = registros.find(x => x.id === id); if (!r) return;
   idSalidaActual = id;
@@ -803,6 +864,9 @@ window.marcarLimpiezaLista = async function(id) {
 };
 window.cerrarModal = function() { document.getElementById('modalSalida').classList.remove('active'); idSalidaActual = null; };
 
+// ==========================================
+// EXTENDER ESTADÍA
+// ==========================================
 window.abrirModalExtender = function(id) {
   const r = registros.find(x => x.id === id); if (!r) return;
   idExtenderActual = id;
@@ -839,6 +903,9 @@ window.confirmarExtension = async function() {
 };
 window.cerrarModalExtender = function() { document.getElementById('modalExtender').classList.remove('active'); idExtenderActual = null; };
 
+// ==========================================
+// PAGO
+// ==========================================
 window.abrirModalPago = function(id) {
   const r = registros.find(x => x.id === id); if (!r) return;
   idPagoActual = id;
@@ -880,6 +947,9 @@ window.confirmarPago = async function() {
 };
 window.cerrarModalPago = function() { document.getElementById('modalPago').classList.remove('active'); idPagoActual = null; };
 
+// ==========================================
+// EDITAR
+// ==========================================
 window.abrirModalEditar = function(id) {
   const r = registros.find(x => x.id === id); if (!r) return;
   idEditarActual = id;
@@ -906,6 +976,9 @@ window.guardarEdicion = async function() {
 };
 window.cerrarModalEditar = function() { document.getElementById('modalEditar').classList.remove('active'); idEditarActual = null; };
 
+// ==========================================
+// TABLA
+// ==========================================
 window.eliminar = async function(id) {
   if (!confirm('¿Eliminar este registro?')) return;
   registros = registros.filter(r => r.id !== id);
@@ -956,6 +1029,9 @@ function renderizar() {
   document.getElementById('contenidoResumen').innerHTML = `<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:15px;"><div><strong>🛏️ Registrados:</strong> ${lista.length}</div><div><strong>🟠 Ocupados:</strong> ${ocupadas}</div><div><strong>➕ Extendidos:</strong> ${extendidas}</div><div><strong>🚪 Salieron:</strong> ${salidas}</div><div><strong>⏳ Pendientes:</strong> ${pendientes}</div></div>`;
 }
 
+// ==========================================
+// DEUDAS
+// ==========================================
 function renderizarDeudas() {
   const deudores = registros.filter(r => r.estadoPago !== 'Pagado' && r.monto > 0);
   let totalDeuda = 0;
@@ -966,6 +1042,9 @@ function renderizarDeudas() {
   document.getElementById('totalDeuda').textContent = 'S/. ' + totalDeuda.toFixed(2);
 }
 
+// ==========================================
+// CUADRE
+// ==========================================
 function calcularCuadre() {
   const d = new Date(fechaVistaActual); const ayer = new Date(d); ayer.setDate(ayer.getDate() - 1); const ayerStr = ayer.toISOString().split('T')[0];
   const cierreAyer = cierres[ayerStr];
@@ -1005,6 +1084,9 @@ window.reabrirCaja = function() {
 };
 window.cancelarEdicion = function() { if (!confirm('¿Cancelar edición?')) return; modoEdicion = false; renderizar(); actualizarBotonReabrir(); };
 
+// ==========================================
+// GASTOS
+// ==========================================
 window.agregarGasto = async function() {
   const desc = document.getElementById('descGasto').value.trim(); const monto = parseFloat(document.getElementById('montoGasto').value);
   if (!desc || !monto) return alert('⚠️ Complete descripción y monto.');
@@ -1020,6 +1102,9 @@ function renderizarGastos() {
   document.getElementById('cuerpoGastos').innerHTML = gastosDia.map(g => `<tr><td>${g.desc}</td><td><strong>S/. ${g.monto.toFixed(2)}</strong></td><td><button class="small danger" onclick="eliminarGasto(${g.id})">🗑️</button></td></tr>`).join('') || '<tr><td colspan="3" style="text-align:center;padding:20px;color:#95a5a6;">Sin gastos</td></tr>';
 }
 
+// ==========================================
+// CIERRE DE CAJA
+// ==========================================
 window.cerrarCaja = async function() {
   const cierreHoy = cierres[fechaVistaActual];
   if (cierreHoy && modoEdicion) {
@@ -1057,12 +1142,16 @@ window.cerrarCaja = async function() {
   alert(`✅ Caja cerrada.\n💵 Efectivo: S/. ${efectivoCaja.toFixed(2)}\n⚠️ Pendiente: S/. ${pendientes.toFixed(2)}`);
 }
 
+// ==========================================
+// INICIALIZACIÓN
+// ==========================================
 function inicializarSistema() {
   actualizarReloj();
   document.getElementById('fechaVista').value = fechaVistaActual;
   document.getElementById('fechaLlegada').value = fechaVistaActual;
   document.getElementById('horaLlegada').value = new Date().toTimeString().slice(0,5);
   cargarSaldoManual();
+  window.toggleFechaPago();
   renderizarMapaHabitaciones();
   renderizar(); renderizarGastos(); calcularCuadre(); renderizarDeudas(); actualizarBotonReabrir();
 }
