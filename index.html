@@ -267,10 +267,6 @@
         <button class="success" onclick="guardarSaldoManual()">💾 Guardar Saldo</button>
         <span id="saldoManualActual" style="font-weight:700; color:var(--verde); font-size:18px;"></span>
       </div>
-      <div style="margin-top:20px; padding-top:15px; border-top:1px dashed var(--dorado);">
-        <button class="danger" onclick="borrarTodo()">🗑️ BORRAR TODOS LOS DATOS (Empezar de cero)</button>
-        <small style="display:block; margin-top:8px; color:var(--gris-texto);">Elimina huéspedes, pagos, gastos y cierres de la nube. ⚠️ No se puede deshacer.</small>
-      </div>
     </div>
   </div>
 
@@ -550,7 +546,7 @@ let modoEdicion = false;
 let usuarioLogueado = null;
 
 // ==========================================
-// SINCRONIZACIÓN FIREBASE (DATOS COMPARTIDOS)
+// SINCRONIZACIÓN FIREBASE
 // ==========================================
 function sincronizarDatos() {
   if (!usarFirebase) {
@@ -659,7 +655,7 @@ const logoGuardado = localStorage.getItem('hotel_logo');
 if (logoGuardado) mostrarLogo(logoGuardado);
 
 // ==========================================
-// SALDO MANUAL Y BORRADO TOTAL
+// SALDO MANUAL
 // ==========================================
 window.guardarSaldoManual = function() {
   const monto = parseFloat(document.getElementById('saldoManual').value);
@@ -676,29 +672,8 @@ function cargarSaldoManual() {
   document.getElementById('saldoManualActual').textContent = saldo ? '💵 Saldo actual: S/. ' + saldo.toFixed(2) : '';
 }
 
-window.borrarTodo = async function() {
-  if (!confirm('⚠️ ¿Borrar TODOS los datos?\n\nSe eliminarán: huéspedes, pagos, gastos y cierres.\nEsta acción NO se puede deshacer.')) return;
-  if (!confirm('🚨 ÚLTIMA CONFIRMACIÓN:\n¿Está 100% seguro de borrar todo?')) return;
-  try {
-    if (usarFirebase) {
-      for (const col of ['registros','gastos','cierres']) {
-        const snap = await getDocs(collection(db, col));
-        for (const d of snap.docs) await deleteDoc(d.ref);
-      }
-    }
-    registros = []; gastos = []; cierres = {}; saldosManuales = {};
-    localStorage.removeItem('hotel_registros');
-    localStorage.removeItem('hotel_gastos');
-    localStorage.removeItem('hotel_cierres');
-    localStorage.setItem('hotel_saldos_manuales', JSON.stringify(saldosManuales));
-    cargarSaldoManual();
-    renderizar(); renderizarGastos(); calcularCuadre(); renderizarMapaHabitaciones(); renderizarDeudas(); actualizarBotonReabrir();
-    alert('✅ Todos los datos han sido borrados. Sistema limpio y listo para usar.');
-  } catch(e) { alert('❌ Error al borrar: ' + e.message); }
-};
-
 // ==========================================
-// TOGGLE ESTADO DE PAGO (CORREGIDO)
+// TOGGLE ESTADO DE PAGO
 // ==========================================
 window.toggleFechaPago = function() {
   const estado = document.getElementById('estadoPago').value;
@@ -774,7 +749,7 @@ function verificarDNI() { const dni = document.getElementById('dni').value.trim(
 window.buscarEnEldni = function() { const dni = document.getElementById('dni').value.trim(); if (dni.length === 8) window.open(`https://eldni.com/pe/buscar-datos-por-dni?dni=${dni}`, '_blank'); else alert('⚠️ DNI de 8 dígitos.'); };
 
 // ==========================================
-// CHECK-IN (CORREGIDO)
+// CHECK-IN
 // ==========================================
 window.guardar = async function() {
   const estadoPago = document.getElementById('estadoPago').value;
