@@ -77,8 +77,6 @@
   button.extend-btn:hover { background: #6c3483; }
   button.limpio-btn { background: var(--verde-exito); font-size: 16px; padding: 14px 28px; font-weight: 700; }
   button.limpio-btn:hover { background: #229954; transform: scale(1.05); box-shadow: 0 6px 20px rgba(39,174,96,0.4); }
-  button.horas-btn { background: var(--rosa); }
-  button.horas-btn:hover { background: #c2185b; }
   .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; padding: 25px; background: var(--crema); border-radius: 10px; border: 1px solid var(--gris-medio); }
   .form-grid label { font-size: 11px; font-weight: 600; color: var(--verde); display: block; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
   .form-grid input, .form-grid select { width: 100%; padding: 10px 12px; border: 1px solid var(--gris-medio); border-radius: 6px; font-size: 14px; font-family: 'Inter', sans-serif; background: white; }
@@ -211,7 +209,6 @@
 </head>
 <body>
 
-<!-- LOGIN -->
 <div class="login-screen" id="loginScreen">
   <div class="login-box">
     <div class="login-logo"><div class="letra">M</div></div>
@@ -226,7 +223,6 @@
   </div>
 </div>
 
-<!-- SISTEMA ADMIN -->
 <div class="container" id="sistemaAdmin" style="display:none;">
   <div class="header">
     <button class="btn-cerrar-sesion" onclick="cerrarSesion()">🚪 Salir</button>
@@ -437,7 +433,6 @@
   </div>
 </div>
 
-<!-- VISTA LIMPIEZA -->
 <div id="vistaLimpieza" style="display:none;">
   <div class="header">
     <button class="btn-cerrar-sesion" onclick="cerrarSesion()">🚪 Salir</button>
@@ -454,7 +449,6 @@
       <div class="usuario">🧹 <span id="usuarioLimpieza">Limpieza</span></div>
     </div>
   </div>
-
   <div class="vista-limpieza">
     <div class="titulo-limpieza">🧹 Habitaciones Pendientes de Limpieza</div>
     <div class="subtitulo-limpieza">Habitaciones que necesitan limpieza para estar listas para el próximo huésped</div>
@@ -462,7 +456,6 @@
   </div>
 </div>
 
-<!-- MODAL REPORTE LIMPIEZA -->
 <div class="modal-overlay" id="modalReporteLimpieza">
   <div class="modal">
     <h3>🧹 Reporte de Limpieza</h3>
@@ -491,7 +484,6 @@
   </div>
 </div>
 
-<!-- MODAL SALIDA -->
 <div class="modal-overlay" id="modalSalida">
   <div class="modal">
     <h3>🚪 Registrar Salida</h3>
@@ -508,7 +500,6 @@
   </div>
 </div>
 
-<!-- MODAL EXTENDER -->
 <div class="modal-overlay" id="modalExtender">
   <div class="modal">
     <h3>➕ Extender Estadía</h3>
@@ -530,7 +521,6 @@
   </div>
 </div>
 
-<!-- MODAL PAGO -->
 <div class="modal-overlay" id="modalPago">
   <div class="modal">
     <h3>💰 Registrar Pago</h3>
@@ -553,7 +543,6 @@
   </div>
 </div>
 
-<!-- MODAL EDITAR -->
 <div class="modal-overlay" id="modalEditar">
   <div class="modal">
     <h3>✏️ Editar Registro</h3>
@@ -584,22 +573,29 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebas
 import { getFirestore, collection, doc, onSnapshot, getDocs, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 // ==========================================
-// 🔥 FUNCIÓN PARA OBTENER FECHA DE PERÚ (UTC-5)
+// 🔥 FUNCIONES DE FECHA Y HORA DE PERÚ (UTC-5)
 // ==========================================
 function obtenerFechaPeru() {
   const ahora = new Date();
-  const peruOffset = -5 * 60; // UTC-5
-  const utc = ahora.getTime() + ahora.getTimezoneOffset() * 60000;
-  const peruTime = new Date(utc + peruOffset * 60000);
-  return peruTime.toISOString().split('T')[0];
+  const opciones = { timeZone: 'America/Lima', year: 'numeric', month: '2-digit', day: '2-digit' };
+  return ahora.toLocaleDateString('en-CA', opciones);
 }
 
 function obtenerHoraPeru() {
   const ahora = new Date();
-  const peruOffset = -5 * 60;
-  const utc = ahora.getTime() + ahora.getTimezoneOffset() * 60000;
-  const peruTime = new Date(utc + peruOffset * 60000);
-  return peruTime.toTimeString().slice(0,5);
+  return ahora.toLocaleTimeString('es-PE', { timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit' });
+}
+
+function actualizarReloj() {
+  const ahora = new Date();
+  const opcionesFecha = { timeZone: 'America/Lima', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  const opcionesHora = { timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+  const texto = ahora.toLocaleDateString('es-PE', opcionesFecha);
+  const hora = ahora.toLocaleTimeString('es-PE', opcionesHora);
+  if (document.getElementById('fechaActual')) document.getElementById('fechaActual').textContent = texto;
+  if (document.getElementById('horaActual')) document.getElementById('horaActual').textContent = hora;
+  if (document.getElementById('fechaActualLimp')) document.getElementById('fechaActualLimp').textContent = texto;
+  if (document.getElementById('horaActualLimp')) document.getElementById('horaActualLimp').textContent = hora;
 }
 
 // 🔥 CREDENCIALES FIREBASE
@@ -650,7 +646,7 @@ let idPagoActual = null;
 let idEditarActual = null;
 let idExtenderActual = null;
 let idReporteLimpActual = null;
-let fechaVistaActual = obtenerFechaPeru(); // ✅ FECHA DE PERÚ
+let fechaVistaActual = obtenerFechaPeru();
 let modoEdicion = false;
 let usuarioLogueado = null;
 let rolUsuario = null;
@@ -781,18 +777,6 @@ function verificarSesion() {
   }
 }
 
-function actualizarReloj() {
-  const ahora = new Date();
-  const peruOffset = -5 * 60;
-  const utc = ahora.getTime() + ahora.getTimezoneOffset() * 60000;
-  const peruTime = new Date(utc + peruOffset * 60000);
-  const texto = peruTime.toLocaleDateString('es-PE', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-  const hora = peruTime.toLocaleTimeString('es-PE', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
-  if (document.getElementById('fechaActual')) document.getElementById('fechaActual').textContent = texto;
-  if (document.getElementById('horaActual')) document.getElementById('horaActual').textContent = hora;
-  if (document.getElementById('fechaActualLimp')) document.getElementById('fechaActualLimp').textContent = texto;
-  if (document.getElementById('horaActualLimp')) document.getElementById('horaActualLimp').textContent = hora;
-}
 setInterval(actualizarReloj, 1000);
 
 window.cargarLogo = function(event) {
@@ -873,6 +857,7 @@ window.seleccionarHabitacion = function(num, tipo) {
   window.scrollTo({ top: document.querySelector('.form-grid').offsetTop - 80, behavior: 'smooth' });
   setTimeout(() => document.getElementById('dni').focus(), 300);
 };
+
 window.verInfoHuesped = function(id) {
   const r = registros.find(x => x.id === id); if (!r) return;
   const estadoBadge = r.estadoPago === 'Pagado' ? '✅ Pagado' : r.estadoPago === 'Pendiente' ? '⏳ Pendiente' : '💰 Parcial';
@@ -884,6 +869,7 @@ window.verInfoHuesped = function(id) {
   }
   alert(info);
 };
+
 function autoHora(idFecha, idHora) {
   const fecha = document.getElementById(idFecha).value;
   if (fecha) document.getElementById(idHora).value = obtenerHoraPeru();
@@ -1128,7 +1114,6 @@ function renderizar() {
     const badgeEstado = r.estado === 'Extendida' ? '<span class="badge badge-extendida">➕ Extendida</span>' : '';
     const claseFila = r.estadoPago !== 'Pagado' ? 'pendiente' : (r.estado === 'Extendida' ? 'extendida' : (r.turno === 'Horas' ? 'horas' : ''));
     const alquileresHoy = contarAlquileresHoy(r.habitacion);
-    const badgeRenta = alquileresHoy > 1 ? `<span class="badge badge-renta">🔄 Alquiler #${r.numeroAlquiler || 1}/${alquileresHoy}</span>` : '';
     const reporteLimp = r.reporteLimpieza ? `
       <div class="reporte-limpieza">
         <div class="titulo-rep">🧹 Reporte de Limpieza</div>
@@ -1247,7 +1232,7 @@ window.cerrarCaja = async function() {
     return;
   }
   if (cierreHoy) { if (!confirm('¿Reabrir caja?')) return; delete cierres[fechaVistaActual]; await eliminarDeFirebase('cierres', fechaVistaActual); calcularCuadre(); actualizarBotonReabrir(); alert('🔓 Caja reabierta.'); return; }
-  const hoy = obtenerFechaPeru(); // ✅ FECHA DE PERÚ
+  const hoy = obtenerFechaPeru();
   if (fechaVistaActual > hoy) { alert('⚠️ No puede cerrar caja de día futuro.'); return; }
   const d = new Date(fechaVistaActual + 'T12:00:00'); const ayer = new Date(d); ayer.setDate(ayer.getDate() - 1); const ayerStr = ayer.toISOString().split('T')[0];
   const cierreAyer = cierres[ayerStr]; const saldoManualHoy = saldosManuales[fechaVistaActual];
@@ -1268,40 +1253,18 @@ window.cerrarCaja = async function() {
   alert(`✅ Caja cerrada.\n💵 Efectivo: S/. ${efectivoCaja.toFixed(2)}\n🛏️ Alquileres hoy: ${totalAlquileres}\n🕐 Por horas: ${alquileresHoras}\n⚠️ Pendiente: S/. ${pendientes.toFixed(2)}`);
 };
 
-// ==========================================
-// VISTA LIMPIEZA CON REPORTE
-// ==========================================
 function renderizarLimpieza() {
   const contenedor = document.getElementById('listaLimpieza');
   const habitacionesLimpieza = registros.filter(r => r.estado === 'Limpieza');
-  
   if (habitacionesLimpieza.length === 0) {
-    contenedor.innerHTML = `
-      <div class="sin-limpieza">
-        <div class="icono-grande">✨</div>
-        <h2>¡Todas las habitaciones están limpias!</h2>
-        <p>No hay habitaciones pendientes de limpieza en este momento.</p>
-        <p style="margin-top:20px; font-size:14px; color:#95a5a6;">Las habitaciones aparecerán aquí cuando un huésped haga check-out.</p>
-      </div>
-    `;
+    contenedor.innerHTML = `<div class="sin-limpieza"><div class="icono-grande">✨</div><h2>¡Todas las habitaciones están limpias!</h2><p>No hay habitaciones pendientes de limpieza en este momento.</p><p style="margin-top:20px; font-size:14px; color:#95a5a6;">Las habitaciones aparecerán aquí cuando un huésped haga check-out.</p></div>`;
     return;
   }
-  
   contenedor.innerHTML = habitacionesLimpieza.map(r => {
     const esExtendida = r.observacion && r.observacion.includes('EXTENDIDA');
     const esHoras = r.turno === 'Horas';
     const alquileresHoy = contarAlquileresHoy(r.habitacion);
-    return `
-      <div class="tarjeta-limpieza">
-        <div class="info-limp">
-          <div class="hab-numero">🏨 Habitación ${r.habitacion} ${alquileresHoy > 1 ? `<span style="font-size:14px; background:var(--rosa); color:white; padding:2px 8px; border-radius:10px; margin-left:10px;">🔄 Alquiler #${r.numeroAlquiler || 1}/${alquileresHoy}</span>` : ''}</div>
-          <div class="hab-tipo">${r.tipoHab} · ${r.dni ? 'DNI: ' + r.dni : ''} ${esHoras ? '· 🕐 Por Horas' : ''}</div>
-          <div class="hab-huesped">👤 ${r.nombre} ${r.celular ? '· 📱 ' + r.celular : ''}</div>
-          ${esExtendida ? '<div class="hab-observacion">⚠️ Huésped se queda más días - necesita limpieza urgente</div>' : esHoras ? '<div class="hab-observacion">🕐 Alquiler por horas finalizado - limpieza rápida para re-alquilar</div>' : '<div class="hab-observacion">🚪 Huésped hizo check-out</div>'}
-        </div>
-        <button class="limpio-btn" onclick="abrirReporteLimpieza(${r.id})">🧹 REPORTAR LIMPIEZA</button>
-      </div>
-    `;
+    return `<div class="tarjeta-limpieza"><div class="info-limp"><div class="hab-numero">🏨 Habitación ${r.habitacion} ${alquileresHoy > 1 ? `<span style="font-size:14px; background:var(--rosa); color:white; padding:2px 8px; border-radius:10px; margin-left:10px;">🔄 Alquiler #${r.numeroAlquiler || 1}/${alquileresHoy}</span>` : ''}</div><div class="hab-tipo">${r.tipoHab} · ${r.dni ? 'DNI: ' + r.dni : ''} ${esHoras ? '· 🕐 Por Horas' : ''}</div><div class="hab-huesped">👤 ${r.nombre} ${r.celular ? '· 📱 ' + r.celular : ''}</div>${esExtendida ? '<div class="hab-observacion">⚠️ Huésped se queda más días - necesita limpieza urgente</div>' : esHoras ? '<div class="hab-observacion">🕐 Alquiler por horas finalizado - limpieza rápida para re-alquilar</div>' : '<div class="hab-observacion">🚪 Huésped hizo check-out</div>'}</div><button class="limpio-btn" onclick="abrirReporteLimpieza(${r.id})">🧹 REPORTAR LIMPIEZA</button></div>`;
   }).join('');
 }
 
@@ -1309,13 +1272,7 @@ window.abrirReporteLimpieza = function(id) {
   const r = registros.find(x => x.id === id); if (!r) return;
   idReporteLimpActual = id;
   const alquileresHoy = contarAlquileresHoy(r.habitacion);
-  document.getElementById('infoReporteLimp').innerHTML = `
-    <strong>🏨 Habitación ${r.habitacion}</strong> · ${r.tipoHab}<br>
-    <strong>👤 Huésped anterior:</strong> ${r.nombre}<br>
-    <strong>📱 Celular:</strong> ${r.celular || 'No registrado'}<br>
-    <strong>📄 DNI:</strong> ${r.dni}<br>
-    <strong>🔄 Alquiler:</strong> #${r.numeroAlquiler || 1} de ${alquileresHoy} hoy
-  `;
+  document.getElementById('infoReporteLimp').innerHTML = `<strong>🏨 Habitación ${r.habitacion}</strong> · ${r.tipoHab}<br><strong>👤 Huésped anterior:</strong> ${r.nombre}<br><strong>📱 Celular:</strong> ${r.celular || 'No registrado'}<br><strong>📄 DNI:</strong> ${r.dni}<br><strong>🔄 Alquiler:</strong> #${r.numeroAlquiler || 1} de ${alquileresHoy} hoy`;
   document.getElementById('estadoSabanas').value = 'Cambiadas';
   document.getElementById('camasOcupadas').value = '1';
   document.getElementById('obsLimpieza').value = '';
@@ -1327,13 +1284,7 @@ function actualizarResumenLimpieza() {
   const sabanas = document.getElementById('estadoSabanas').value;
   const camas = document.getElementById('camasOcupadas').value;
   const obs = document.getElementById('obsLimpieza').value;
-  document.getElementById('resumenLimpieza').innerHTML = `
-    📋 <strong>Resumen del reporte:</strong><br>
-    🛏️ Sábanas: <strong>${sabanas}</strong><br>
-    🛏️🛏️ Camas ocupadas: <strong>${camas} cama(s)</strong><br>
-    ${obs ? `📝 Observación: <strong>${obs}</strong><br>` : ''}
-    <br>✅ Al confirmar, la habitación quedará disponible para alquilar de nuevo.
-  `;
+  document.getElementById('resumenLimpieza').innerHTML = `📋 <strong>Resumen del reporte:</strong><br>🛏️ Sábanas: <strong>${sabanas}</strong><br>🛏️🛏️ Camas ocupadas: <strong>${camas} cama(s)</strong><br>${obs ? `📝 Observación: <strong>${obs}</strong><br>` : ''}<br>✅ Al confirmar, la habitación quedará disponible para alquilar de nuevo.`;
 }
 
 document.getElementById('estadoSabanas').addEventListener('change', actualizarResumenLimpieza);
@@ -1345,7 +1296,6 @@ window.confirmarLimpieza = async function() {
   const sabanas = document.getElementById('estadoSabanas').value;
   const camas = document.getElementById('camasOcupadas').value;
   const obs = document.getElementById('obsLimpieza').value;
-  
   r.estado = 'Desocupada';
   r.reporteLimpieza = {
     sabanas: sabanas,
@@ -1354,7 +1304,6 @@ window.confirmarLimpieza = async function() {
     fechaLimpieza: obtenerFechaPeru(),
     horaLimpieza: obtenerHoraPeru()
   };
-  
   await guardarEnFirebase('registros', r.id, r);
   window.cerrarModalReporteLimp();
   renderizarLimpieza();
