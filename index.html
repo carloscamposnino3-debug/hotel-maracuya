@@ -13,6 +13,7 @@
     --gris-texto: #4a5568; --gris-oscuro: #2d3748;
     --rojo: #c0392b; --rojo-claro: #e74c3c; --naranja: #e67e22;
     --verde-exito: #27ae60; --azul: #2980b9; --morado: #7b2cbf;
+    --rosa: #e91e63;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Inter', sans-serif; background: var(--gris-claro); color: var(--gris-oscuro); line-height: 1.6; font-size: 14px; }
@@ -76,6 +77,8 @@
   button.extend-btn:hover { background: #6c3483; }
   button.limpio-btn { background: var(--verde-exito); font-size: 16px; padding: 14px 28px; font-weight: 700; }
   button.limpio-btn:hover { background: #229954; transform: scale(1.05); box-shadow: 0 6px 20px rgba(39,174,96,0.4); }
+  button.horas-btn { background: var(--rosa); }
+  button.horas-btn:hover { background: #c2185b; }
   .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; padding: 25px; background: var(--crema); border-radius: 10px; border: 1px solid var(--gris-medio); }
   .form-grid label { font-size: 11px; font-weight: 600; color: var(--verde); display: block; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
   .form-grid input, .form-grid select { width: 100%; padding: 10px 12px; border: 1px solid var(--gris-medio); border-radius: 6px; font-size: 14px; font-family: 'Inter', sans-serif; background: white; }
@@ -90,11 +93,12 @@
   .piso { margin-bottom: 25px; }
   .piso-titulo { font-size: 15px; font-weight: 600; color: white; margin-bottom: 15px; padding: 10px 16px; background: linear-gradient(135deg, var(--verde), var(--verde-claro)); border-radius: 8px; }
   .habitaciones-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
-  .habitacion { padding: 14px 10px; border-radius: 10px; text-align: center; cursor: pointer; transition: all 0.25s; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .habitacion { padding: 14px 10px; border-radius: 10px; text-align: center; cursor: pointer; transition: all 0.25s; box-shadow: 0 2px 6px rgba(0,0,0,0.08); position: relative; }
   .habitacion:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
   .habitacion .numero { font-size: 24px; font-weight: 700; }
   .habitacion .tipo { font-size: 11px; opacity: 0.95; margin-top: 4px; font-weight: 500; }
   .habitacion .estado-icon { font-size: 20px; margin-top: 6px; }
+  .habitacion .contador-alquiler { position: absolute; top: 5px; right: 5px; background: var(--rosa); color: white; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 10px; }
   .hab-disponible { background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; }
   .hab-ocupada { background: linear-gradient(135deg, var(--rojo-claro), var(--rojo)); color: white; }
   .hab-limpieza { background: linear-gradient(135deg, var(--naranja), #f39c12); color: white; }
@@ -110,6 +114,8 @@
   tr:hover td { background: var(--crema); }
   tr.dia td { background: #fffdf5; }
   tr.noche td { background: #f5f8ff; }
+  tr.horas td { background: #fce4ec !important; }
+  tr.horas td:first-child { border-left: 4px solid var(--rosa); }
   tr.ocupada td:first-child { border-left: 4px solid var(--rojo-claro); }
   tr.limpieza td { background: #fff8e1 !important; }
   tr.extendida td { background: #f4ecf7 !important; }
@@ -125,6 +131,7 @@
   .badge { padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; color: white; display: inline-block; text-transform: uppercase; }
   .badge-dia { background: var(--naranja); }
   .badge-noche { background: var(--azul); }
+  .badge-horas { background: var(--rosa); }
   .badge-yape { background: var(--morado); }
   .badge-tarjeta { background: var(--azul); }
   .badge-efectivo { background: var(--verde-exito); }
@@ -137,6 +144,7 @@
   .badge-sabana-sucia { background: #e74c3c; }
   .badge-sabana-limpia { background: #27ae60; }
   .badge-cama-doble { background: #8e44ad; }
+  .badge-renta { background: var(--rosa); font-size: 10px; }
   .acciones { display: flex; gap: 5px; flex-wrap: wrap; }
   .cuadre { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-top: 20px; }
   .caja { color: white; padding: 25px 20px; border-radius: 12px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
@@ -147,6 +155,7 @@
   .caja.saldo { background: linear-gradient(135deg, var(--dorado), var(--dorado-oscuro)); }
   .caja.cierre { background: linear-gradient(135deg, var(--verde), var(--verde-oscuro)); }
   .caja.deuda { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+  .caja.horas { background: linear-gradient(135deg, #e91e63, #f06292); }
   .caja h3 { font-size: 12px; margin-bottom: 12px; opacity: 0.95; text-transform: uppercase; letter-spacing: 1px; }
   .caja .monto { font-size: 32px; font-weight: 700; }
   .saldo-inicial-box { background: linear-gradient(135deg, #fef9e7, #fdebd0); padding: 25px; border-radius: 10px; margin: 20px 0; border: 2px solid var(--dorado); }
@@ -178,8 +187,6 @@
   .firebase-status.online { background: var(--verde-exito); color: white; }
   .firebase-status.offline { background: var(--rojo); color: white; }
   .firebase-status.local { background: var(--naranja); color: white; }
-  
-  /* ===== VISTA LIMPIEZA ===== */
   .vista-limpieza { background: linear-gradient(135deg, #fff8e1, #ffe0b2); padding: 40px; min-height: 80vh; }
   .vista-limpieza .titulo-limpieza { text-align: center; font-family: 'Playfair Display', serif; font-size: 32px; color: var(--naranja); margin-bottom: 10px; }
   .vista-limpieza .subtitulo-limpieza { text-align: center; color: var(--gris-texto); margin-bottom: 30px; font-size: 16px; }
@@ -189,18 +196,15 @@
   .tarjeta-limpieza .info-limp .hab-tipo { font-size: 14px; color: var(--gris-texto); }
   .tarjeta-limpieza .info-limp .hab-huesped { font-size: 16px; font-weight: 600; color: var(--gris-oscuro); margin-top: 8px; }
   .tarjeta-limpieza .info-limp .hab-observacion { font-size: 13px; color: var(--rojo); margin-top: 5px; font-style: italic; }
-  .tarjeta-limpieza.limpia { border-left-color: var(--verde-exito); background: #e8f8f0; }
-  .tarjeta-limpieza.limpia .hab-numero { color: var(--verde-exito); }
   .sin-limpieza { text-align: center; padding: 60px 20px; background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
   .sin-limpieza .icono-grande { font-size: 80px; margin-bottom: 20px; }
   .sin-limpieza h2 { color: var(--verde-exito); font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 10px; }
   .sin-limpieza p { color: var(--gris-texto); font-size: 16px; }
-  
-  /* ===== REPORTE LIMPIEZA (visible para admin) ===== */
   .reporte-limpieza { background: #fff8e1; padding: 10px 15px; border-radius: 6px; margin-top: 8px; font-size: 12px; border-left: 3px solid var(--naranja); }
   .reporte-limpieza .titulo-rep { font-weight: 700; color: var(--naranja); margin-bottom: 5px; }
   .reporte-limpieza .item-rep { margin: 3px 0; }
-  
+  .alerta-horas { background: linear-gradient(135deg, #fce4ec, #f8bbd0); padding: 15px 20px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid var(--rosa); font-size: 13px; }
+  .alerta-horas strong { color: var(--rosa); }
   @media print { button, .form-grid, .turno-tabs, .gastos, .acciones, .modal-overlay, .selector-dia, .panel-habitaciones, .cierre-caja, .footer, .modo-edicion-banner, .btn-cerrar-sesion, .cuentas-cobrar, .saldo-inicial-box, .firebase-status { display: none !important; } }
   @media (max-width: 768px) { .header { flex-direction: column; text-align: center; padding: 25px 20px; } .seccion { padding: 20px; } .header-text h1 { font-size: 28px; } .form-grid { grid-template-columns: 1fr; } .cuadre { grid-template-columns: 1fr 1fr; } .btn-cerrar-sesion { position: static; margin-top: 10px; } .tarjeta-limpieza { flex-direction: column; text-align: center; } }
 </style>
@@ -260,6 +264,7 @@
         <div class="leyenda-item"><div class="leyenda-color" style="background:#e74c3c;"></div> Ocupada</div>
         <div class="leyenda-item"><div class="leyenda-color" style="background:#e67e22;"></div> Limpieza</div>
         <div class="leyenda-item"><div class="leyenda-color" style="background:#8e44ad;"></div> Extendida</div>
+        <div class="leyenda-item"><div class="leyenda-color" style="background:#e91e63;"></div> Por Horas</div>
         <div class="leyenda-item"><div class="leyenda-color" style="background:#95a5a6;"></div> Libre</div>
       </div>
       <div class="contador-hab" id="contadorHab"></div>
@@ -296,6 +301,9 @@
 
   <div class="seccion">
     <h2 class="titulo-seccion"><span class="icono">📝</span>Registro de Check-In</h2>
+    <div class="alerta-horas">
+      💡 <strong>Tip:</strong> Si el huésped se queda por horas, selecciona <strong>"🕐 Por Horas"</strong> en el turno. La habitación se limpiará rápido y podrá alquilarse otra vez el mismo día.
+    </div>
     <div class="form-grid">
       <div><label>N° Habitación</label><input type="number" id="habitacion" placeholder="Ej: 101"></div>
       <div><label>Tipo</label>
@@ -318,6 +326,7 @@
       <div><label>Fecha Llegada</label><input type="date" id="fechaLlegada" onchange="autoHora('fechaLlegada','horaLlegada')"></div>
       <div><label>Hora Llegada</label><input type="time" id="horaLlegada"></div>
       <div><label>Monto (S/.)</label><input type="number" id="monto" step="0.01" placeholder="0.00"></div>
+      <div id="campoHoras" style="display:none;"><label>🕐 Cantidad de Horas</label><input type="number" id="cantidadHoras" min="1" max="12" value="3" placeholder="3"></div>
       <div><label>Estado de Pago</label>
         <select id="estadoPago" onchange="toggleFechaPago()">
           <option value="Pagado">✅ Pagado (ahora)</option>
@@ -336,7 +345,13 @@
       <div id="campoHoraPago" style="display:none;"><label>🕐 Hora Pago</label><input type="time" id="horaPago"></div>
       <div id="campoMontoParcial" style="display:none;"><label>Monto Pagado</label><input type="number" id="montoParcial" step="0.01" placeholder="0.00"></div>
       <div><label>N° Operación</label><input type="text" id="operacion" placeholder="Código"></div>
-      <div><label>Turno</label><select id="turno"><option value="Día">☀️ Día</option><option value="Noche">🌙 Noche</option></select></div>
+      <div><label>Turno</label>
+        <select id="turno" onchange="toggleCampoHoras()">
+          <option value="Día">☀️ Día (noche completa)</option>
+          <option value="Noche">🌙 Noche</option>
+          <option value="Horas">🕐 Por Horas</option>
+        </select>
+      </div>
       <div style="grid-column: 1/-1;"><label>Observaciones</label><input type="text" id="observacion" placeholder="Notas"></div>
     </div>
     <div class="form-acciones">
@@ -363,13 +378,14 @@
       <button onclick="filtrar('todos')" class="active" id="btn-todos">📊 Todos</button>
       <button onclick="filtrar('Día')" id="btn-Día">☀️ Día</button>
       <button onclick="filtrar('Noche')" id="btn-Noche">🌙 Noche</button>
+      <button onclick="filtrar('Horas')" id="btn-Horas">🕐 Por Horas</button>
       <button onclick="filtrar('ocupadas')" id="btn-ocupadas">🛏️ Ocupadas</button>
       <button onclick="filtrar('limpieza')" id="btn-limpieza">🧹 Limpieza</button>
       <button onclick="filtrar('extendidas')" id="btn-extendidas">➕ Extendidas</button>
       <button onclick="filtrar('pendientes')" id="btn-pendientes">⏳ Pendientes</button>
     </div>
     <div class="tabla-container">
-      <table><thead><tr><th>Hab.</th><th>Tipo</th><th>DNI</th><th>Nombre</th><th>Celular</th><th>Llegada</th><th>Salida</th><th>Noches</th><th>Monto</th><th>Pago</th><th>Método</th><th>N°Op.</th><th>Turno</th><th>Obs.</th><th>Acciones</th></tr></thead><tbody id="cuerpo"></tbody></table>
+      <table><thead><tr><th>Hab.</th><th>Tipo</th><th>DNI</th><th>Nombre</th><th>Celular</th><th>Llegada</th><th>Salida</th><th>Horas</th><th>Monto</th><th>Pago</th><th>Método</th><th>N°Op.</th><th>Turno</th><th>Obs.</th><th>Acciones</th></tr></thead><tbody id="cuerpo"></tbody></table>
     </div>
     <div class="resumen-dia">
       <h3>📊 Resumen del Día</h3>
@@ -385,6 +401,7 @@
       <div class="caja tarjeta"><h3>Tarjeta</h3><div class="monto" id="totalTarjeta">S/. 0.00</div></div>
       <div class="caja efectivo"><h3>Efectivo</h3><div class="monto" id="totalEfectivo">S/. 0.00</div></div>
       <div class="caja total"><h3>Total Ingresos</h3><div class="monto" id="totalGeneral">S/. 0.00</div></div>
+      <div class="caja horas"><h3>🕐 Ingresos por Horas</h3><div class="monto" id="totalHoras">S/. 0.00</div></div>
       <div class="caja deuda"><h3>⚠️ Por Cobrar</h3><div class="monto" id="totalPendiente">S/. 0.00</div></div>
       <div class="caja cierre"><h3>💵 Efectivo en Caja</h3><div class="monto" id="efectivoCaja">S/. 0.00</div></div>
     </div>
@@ -424,9 +441,7 @@
 <div id="vistaLimpieza" style="display:none;">
   <div class="header">
     <button class="btn-cerrar-sesion" onclick="cerrarSesion()">🚪 Salir</button>
-    <div class="logo-container">
-      <div class="logo-placeholder">M</div>
-    </div>
+    <div class="logo-container"><div class="logo-placeholder">M</div></div>
     <div class="header-text">
       <div class="empresa">Personal de Limpieza</div>
       <h1>HOTEL <span class="maracuya">MARACUYÁ</span></h1>
@@ -447,12 +462,11 @@
   </div>
 </div>
 
-<!-- MODAL REPORTE LIMPIEZA (para personal de limpieza) -->
+<!-- MODAL REPORTE LIMPIEZA -->
 <div class="modal-overlay" id="modalReporteLimpieza">
   <div class="modal">
     <h3>🧹 Reporte de Limpieza</h3>
     <div class="info-huesped" id="infoReporteLimp"></div>
-    
     <label>🛏️ Estado de las Sábanas</label>
     <select id="estadoSabanas">
       <option value="Limpias">✅ Limpias (no fue necesario cambiar)</option>
@@ -460,20 +474,16 @@
       <option value="Sucias/Muy sucias">⚠️ Sucias / Muy sucias</option>
       <option value="Manchadas">❌ Manchadas (requieren tratamiento especial)</option>
     </select>
-    
     <label>🛏️🛏️ ¿Cuántas camas se ocuparon?</label>
     <select id="camasOcupadas">
       <option value="1">1 cama</option>
       <option value="2">2 camas</option>
     </select>
-    
     <label>📝 Observaciones adicionales</label>
     <input type="text" id="obsLimpieza" placeholder="Ej: falta toallas, algo roto, etc.">
-    
     <div class="resumen" id="resumenLimpieza" style="background:linear-gradient(135deg,#fff8e1,#ffe0b2); border-left-color:var(--naranja);">
       📋 Complete el reporte para marcar la habitación como limpia.
     </div>
-    
     <div class="botones">
       <button onclick="cerrarModalReporteLimp()" class="warning">Cancelar</button>
       <button onclick="confirmarLimpieza()" class="success">✅ Marcar como Limpia</button>
@@ -573,6 +583,26 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getFirestore, collection, doc, onSnapshot, getDocs, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
+// ==========================================
+// 🔥 FUNCIÓN PARA OBTENER FECHA DE PERÚ (UTC-5)
+// ==========================================
+function obtenerFechaPeru() {
+  const ahora = new Date();
+  const peruOffset = -5 * 60; // UTC-5
+  const utc = ahora.getTime() + ahora.getTimezoneOffset() * 60000;
+  const peruTime = new Date(utc + peruOffset * 60000);
+  return peruTime.toISOString().split('T')[0];
+}
+
+function obtenerHoraPeru() {
+  const ahora = new Date();
+  const peruOffset = -5 * 60;
+  const utc = ahora.getTime() + ahora.getTimezoneOffset() * 60000;
+  const peruTime = new Date(utc + peruOffset * 60000);
+  return peruTime.toTimeString().slice(0,5);
+}
+
+// 🔥 CREDENCIALES FIREBASE
 const firebaseConfig = {
   apiKey: "AIzaSyCh6H9I1TM0AbctTPF55YpdJ9l5JxwlHPY",
   authDomain: "hotel-maracuya-c200e.firebaseapp.com",
@@ -620,7 +650,7 @@ let idPagoActual = null;
 let idEditarActual = null;
 let idExtenderActual = null;
 let idReporteLimpActual = null;
-let fechaVistaActual = new Date().toISOString().split('T')[0];
+let fechaVistaActual = obtenerFechaPeru(); // ✅ FECHA DE PERÚ
 let modoEdicion = false;
 let usuarioLogueado = null;
 let rolUsuario = null;
@@ -674,6 +704,10 @@ async function eliminarDeFirebase(coleccion, id) {
     return;
   }
   try { await deleteDoc(doc(db, coleccion, String(id))); } catch(e) { console.error("Error eliminando:", e); }
+}
+
+function contarAlquileresHoy(numHab) {
+  return registros.filter(r => r.habitacion === numHab && r.diaRegistro === fechaVistaActual).length;
 }
 
 window.iniciarSesion = function() {
@@ -749,8 +783,11 @@ function verificarSesion() {
 
 function actualizarReloj() {
   const ahora = new Date();
-  const texto = ahora.toLocaleDateString('es-PE', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-  const hora = ahora.toLocaleTimeString('es-PE', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+  const peruOffset = -5 * 60;
+  const utc = ahora.getTime() + ahora.getTimezoneOffset() * 60000;
+  const peruTime = new Date(utc + peruOffset * 60000);
+  const texto = peruTime.toLocaleDateString('es-PE', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  const hora = peruTime.toLocaleTimeString('es-PE', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
   if (document.getElementById('fechaActual')) document.getElementById('fechaActual').textContent = texto;
   if (document.getElementById('horaActual')) document.getElementById('horaActual').textContent = hora;
   if (document.getElementById('fechaActualLimp')) document.getElementById('fechaActualLimp').textContent = texto;
@@ -791,6 +828,11 @@ window.toggleFechaPago = function() {
   document.getElementById('campoMontoParcial').style.display = estado === 'Parcial' ? 'block' : 'none';
 };
 
+window.toggleCampoHoras = function() {
+  const turno = document.getElementById('turno').value;
+  document.getElementById('campoHoras').style.display = turno === 'Horas' ? 'block' : 'none';
+};
+
 function getEstadoHabitacion(numHab) {
   const reg = registros.find(r => r.habitacion === numHab && (r.estado === 'Ocupada' || r.estado === 'Limpieza' || r.estado === 'Extendida'));
   return reg ? { estado: reg.estado, registro: reg } : { estado: 'Disponible', registro: null };
@@ -812,8 +854,10 @@ function renderizarMapaHabitaciones() {
       else if (estado === 'Extendida') extendidas++;
       const clase = estado === 'Disponible' ? 'hab-disponible' : estado === 'Ocupada' ? 'hab-ocupada' : estado === 'Limpieza' ? 'hab-limpieza' : estado === 'Extendida' ? 'hab-extendida' : 'hab-desocupada';
       const icono = estado === 'Disponible' ? '✅' : estado === 'Ocupada' ? '🛏️' : estado === 'Limpieza' ? '🧹' : estado === 'Extendida' ? '➕' : '🔓';
-      const onclick = estado === 'Disponible' ? `seleccionarHabitacion('${num}', '${tipo}')` : estado === 'Ocupada' || estado === 'Extendida' ? `verInfoHuesped(${registro.id})` : estado === 'Limpieza' ? `marcarLimpiezaLista(${registro.id})` : '';
-      html += `<div class="habitacion ${clase}" onclick="${onclick}" title="${tipo} - ${estado}"><div class="numero">${num}</div><div class="tipo">${tipo}</div><div class="estado-icon">${icono}</div></div>`;
+      const onclick = estado === 'Disponible' ? `seleccionarHabitacion('${num}', '${tipo}')` : estado === 'Ocupada' || estado === 'Extendida' ? `verInfoHuesped(${registro.id})` : estado === 'Limpieza' ? `abrirReporteLimpieza(${registro.id})` : '';
+      const alquileresHoy = contarAlquileresHoy(num);
+      const badgeAlquiler = alquileresHoy > 1 ? `<div class="contador-alquiler" title="Alquilada ${alquileresHoy} veces hoy">🔄${alquileresHoy}</div>` : '';
+      html += `<div class="habitacion ${clase}" onclick="${onclick}" title="${tipo} - ${estado} - Alquilada ${alquileresHoy} vez/veces hoy">${badgeAlquiler}<div class="numero">${num}</div><div class="tipo">${tipo}</div><div class="estado-icon">${icono}</div></div>`;
     }
     html += `</div></div>`;
   }
@@ -833,15 +877,16 @@ window.verInfoHuesped = function(id) {
   const r = registros.find(x => x.id === id); if (!r) return;
   const estadoBadge = r.estadoPago === 'Pagado' ? '✅ Pagado' : r.estadoPago === 'Pendiente' ? '⏳ Pendiente' : '💰 Parcial';
   const estadoHab = r.estado === 'Extendida' ? '➕ Extendida' : r.estado;
-  let info = `🛏️ Habitación ${r.habitacion} (${r.tipoHab})\n👤 ${r.nombre}\n📱 Cel: ${r.celular || 'No registrado'}\n📄 DNI: ${r.dni}\n🕐 Llegada: ${formatFechaLarga(r.fechaLlegada, r.horaLlegada)}\n💰 Monto: S/. ${r.monto.toFixed(2)}\n💳 Pago: ${estadoBadge}\n📊 Estado: ${estadoHab}`;
+  const tipoTurno = r.turno === 'Horas' ? `🕐 Por Horas (${r.cantidadHoras || '?'}h)` : r.turno;
+  let info = `🛏️ Habitación ${r.habitacion} (${r.tipoHab})\n👤 ${r.nombre}\n📱 Cel: ${r.celular || 'No registrado'}\n📄 DNI: ${r.dni}\n🕐 Llegada: ${formatFechaLarga(r.fechaLlegada, r.horaLlegada)}\n💰 Monto: S/. ${r.monto.toFixed(2)}\n💳 Pago: ${estadoBadge}\n📊 Estado: ${estadoHab}\n⏰ Turno: ${tipoTurno}`;
   if (r.reporteLimpieza) {
-    info += `\n\n🧹 REPORTE LIMPIEZA:\n• Sábanas: ${r.reporteLimpieza.sabanas || 'N/A'}\n• Camas ocupadas: ${r.reporteLimpieza.camas || 'N/A'}\n• Observación: ${r.reporteLimpieza.observacion || 'Ninguna'}`;
+    info += `\n\n🧹 REPORTE LIMPIEZA ANTERIOR:\n• Sábanas: ${r.reporteLimpieza.sabanas || 'N/A'}\n• Camas ocupadas: ${r.reporteLimpieza.camas || 'N/A'}\n• Observación: ${r.reporteLimpieza.observacion || 'Ninguna'}`;
   }
   alert(info);
 };
 function autoHora(idFecha, idHora) {
   const fecha = document.getElementById(idFecha).value;
-  if (fecha) document.getElementById(idHora).value = new Date().toTimeString().slice(0,5);
+  if (fecha) document.getElementById(idHora).value = obtenerHoraPeru();
 }
 
 window.cambiarDia = function() {
@@ -850,9 +895,9 @@ window.cambiarDia = function() {
   cargarSaldoManual();
   renderizar(); renderizarGastos(); calcularCuadre(); renderizarMapaHabitaciones(); renderizarDeudas(); actualizarBotonReabrir();
 };
-window.irAHoy = function() { fechaVistaActual = new Date().toISOString().split('T')[0]; document.getElementById('fechaVista').value = fechaVistaActual; cambiarDia(); };
-window.irAyer = function() { const d = new Date(fechaVistaActual); d.setDate(d.getDate() - 1); fechaVistaActual = d.toISOString().split('T')[0]; document.getElementById('fechaVista').value = fechaVistaActual; cambiarDia(); };
-window.irManana = function() { const d = new Date(fechaVistaActual); d.setDate(d.getDate() + 1); fechaVistaActual = d.toISOString().split('T')[0]; document.getElementById('fechaVista').value = fechaVistaActual; cambiarDia(); };
+window.irAHoy = function() { fechaVistaActual = obtenerFechaPeru(); document.getElementById('fechaVista').value = fechaVistaActual; cambiarDia(); };
+window.irAyer = function() { const d = new Date(fechaVistaActual + 'T12:00:00'); d.setDate(d.getDate() - 1); fechaVistaActual = d.toISOString().split('T')[0]; document.getElementById('fechaVista').value = fechaVistaActual; cambiarDia(); };
+window.irManana = function() { const d = new Date(fechaVistaActual + 'T12:00:00'); d.setDate(d.getDate() + 1); fechaVistaActual = d.toISOString().split('T')[0]; document.getElementById('fechaVista').value = fechaVistaActual; cambiarDia(); };
 
 function verificarDNI() { const dni = document.getElementById('dni').value.trim(); if (dni.length === 8) buscarEnEldni(); }
 window.buscarEnEldni = function() { const dni = document.getElementById('dni').value.trim(); if (dni.length === 8) window.open(`https://eldni.com/pe/buscar-datos-por-dni?dni=${dni}`, '_blank'); else alert('⚠️ DNI de 8 dígitos.'); };
@@ -860,6 +905,8 @@ window.buscarEnEldni = function() { const dni = document.getElementById('dni').v
 window.guardar = async function() {
   const estadoPago = document.getElementById('estadoPago').value;
   const montoTotal = parseFloat(document.getElementById('monto').value) || 0;
+  const turno = document.getElementById('turno').value;
+  const cantidadHoras = turno === 'Horas' ? (parseInt(document.getElementById('cantidadHoras').value) || 3) : null;
   const reg = {
     id: Date.now(),
     habitacion: document.getElementById('habitacion').value,
@@ -877,12 +924,14 @@ window.guardar = async function() {
     metodo: document.getElementById('metodoPago').value,
     montoPagado: estadoPago === 'Parcial' ? (parseFloat(document.getElementById('montoParcial').value) || 0) : (estadoPago === 'Pagado' ? montoTotal : 0),
     operacion: document.getElementById('operacion').value,
-    turno: document.getElementById('turno').value,
+    turno: turno,
+    cantidadHoras: cantidadHoras,
     observacion: document.getElementById('observacion').value,
     estado: 'Ocupada',
     diaRegistro: document.getElementById('fechaLlegada').value,
     diasExtendidos: 0,
-    montoOriginal: montoTotal
+    montoOriginal: montoTotal,
+    numeroAlquiler: contarAlquileresHoy(document.getElementById('habitacion').value) + 1
   };
   const { estado } = getEstadoHabitacion(reg.habitacion);
   if (estado === 'Ocupada' || estado === 'Extendida') { if (!confirm(`⚠️ Habitación ${reg.habitacion} OCUPADA. ¿Registrar?`)) return; }
@@ -890,23 +939,27 @@ window.guardar = async function() {
   registros.push(reg);
   await guardarEnFirebase('registros', reg.id, reg);
   window.limpiarForm(); renderizar(); calcularCuadre(); renderizarMapaHabitaciones(); renderizarDeudas(); actualizarBotonReabrir();
-  alert(`✅ Check-In registrado.\nHab: ${reg.habitacion} (${reg.tipoHab})\nHuésped: ${reg.nombre}\n📱 Cel: ${reg.celular || 'No registrado'}\nPago: ${reg.estadoPago}`);
+  const msgHoras = turno === 'Horas' ? `\n🕐 Por ${cantidadHoras} hora(s)` : '';
+  alert(`✅ Check-In registrado.\nHab: ${reg.habitacion} (${reg.tipoHab})\nHuésped: ${reg.nombre}\n📱 Cel: ${reg.celular || 'No registrado'}\nPago: ${reg.estadoPago}${msgHoras}`);
 };
 
 window.limpiarForm = function() {
   ['habitacion','dni','nombre','celular','fechaLlegada','horaLlegada','monto','operacion','observacion','fechaPago','horaPago','montoParcial'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('estadoPago').value = 'Pagado';
   document.getElementById('metodoPago').value = 'Efectivo';
+  document.getElementById('turno').value = 'Día';
+  document.getElementById('cantidadHoras').value = '3';
   window.toggleFechaPago();
+  window.toggleCampoHoras();
 };
 
 window.abrirModalSalida = function(id) {
   const r = registros.find(x => x.id === id); if (!r) return;
   idSalidaActual = id;
-  document.getElementById('infoHuesped').innerHTML = `<strong>🛏️ Hab. ${r.habitacion}</strong> · ${r.tipoHab}<br><strong>👤</strong> ${r.nombre}<br><strong>📱</strong> ${r.celular || 'No registrado'}<br><strong>📄 DNI:</strong> ${r.dni}<br><strong>🕐 Llegada:</strong> ${formatFechaLarga(r.fechaLlegada, r.horaLlegada)}<br><strong>💰 Estado:</strong> ${r.estadoPago}`;
-  const hoy = new Date();
-  document.getElementById('fechaSalida').value = hoy.toISOString().split('T')[0];
-  document.getElementById('horaSalida').value = hoy.toTimeString().slice(0,5);
+  const tipoTurno = r.turno === 'Horas' ? `🕐 Por Horas (${r.cantidadHoras || '?'}h)` : r.turno;
+  document.getElementById('infoHuesped').innerHTML = `<strong>🛏️ Hab. ${r.habitacion}</strong> · ${r.tipoHab}<br><strong>👤</strong> ${r.nombre}<br><strong>📱</strong> ${r.celular || 'No registrado'}<br><strong>📄 DNI:</strong> ${r.dni}<br><strong>🕐 Llegada:</strong> ${formatFechaLarga(r.fechaLlegada, r.horaLlegada)}<br><strong>💰 Estado:</strong> ${r.estadoPago}<br><strong>⏰ Turno:</strong> ${tipoTurno}`;
+  document.getElementById('fechaSalida').value = obtenerFechaPeru();
+  document.getElementById('horaSalida').value = obtenerHoraPeru();
   document.getElementById('montoFinal').value = '';
   actualizarResumen();
   document.getElementById('modalSalida').classList.add('active');
@@ -918,7 +971,8 @@ function actualizarResumen() {
   const llegada = new Date(r.fechaLlegada + 'T' + (r.horaLlegada || '00:00')); const salida = new Date(fs + 'T' + hs); const diffMs = salida - llegada;
   if (diffMs < 0) { document.getElementById('resumenSalida').innerHTML = '⚠️ Salida anterior a llegada.'; return; }
   const horas = diffMs / (1000*60*60); const noches = Math.max(1, Math.ceil(horas / 24));
-  document.getElementById('resumenSalida').innerHTML = `📊 <strong>Duración:</strong> ${horas.toFixed(1)} horas<br>🌙 <strong>Noches:</strong> ${noches}<br>💰 <strong>Total:</strong> S/. ${(parseFloat(document.getElementById('montoFinal').value) || r.monto).toFixed(2)}`;
+  const esHoras = r.turno === 'Horas';
+  document.getElementById('resumenSalida').innerHTML = `${esHoras ? `🕐 <strong>Duración:</strong> ${horas.toFixed(1)} horas` : `🌙 <strong>Noches:</strong> ${noches}`}<br>💰 <strong>Total:</strong> S/. ${(parseFloat(document.getElementById('montoFinal').value) || r.monto).toFixed(2)}`;
 }
 window.confirmarSalida = async function() {
   const fs = document.getElementById('fechaSalida').value; const hs = document.getElementById('horaSalida').value;
@@ -931,14 +985,15 @@ window.confirmarSalida = async function() {
   if (nuevoMonto > 0) { r.monto = nuevoMonto; if (r.estadoPago === 'Pagado') r.montoPagado = nuevoMonto; }
   await guardarEnFirebase('registros', r.id, r);
   window.cerrarModal(); renderizar(); calcularCuadre(); renderizarMapaHabitaciones(); renderizarDeudas(); actualizarBotonReabrir();
-  alert(`✅ Salida registrada. Hab. ${r.habitacion} → 🧹 limpieza.`);
+  const msg = r.turno === 'Horas' ? `🕐 Alquiler por horas finalizado.` : `✅ Salida registrada.`;
+  alert(`${msg}\nHab. ${r.habitacion} → 🧹 limpieza.\n\n⚡ La habitación podrá alquilarse de nuevo hoy después de la limpieza.`);
 };
 window.marcarLimpiezaLista = async function(id) {
   const r = registros.find(x => x.id === id); if (!r) return;
   r.estado = 'Desocupada';
   await guardarEnFirebase('registros', r.id, r);
   renderizar(); renderizarMapaHabitaciones();
-  alert(`✅ Hab. ${r.habitacion} limpia y disponible.`);
+  alert(`✅ Hab. ${r.habitacion} limpia y disponible.\n\n🔄 Puede alquilarse de nuevo hoy.`);
 };
 window.cerrarModal = function() { document.getElementById('modalSalida').classList.remove('active'); idSalidaActual = null; };
 
@@ -983,9 +1038,8 @@ window.abrirModalPago = function(id) {
   idPagoActual = id;
   const saldo = r.monto - (r.montoPagado || 0);
   document.getElementById('infoPago').innerHTML = `<strong>🛏️ Hab. ${r.habitacion}</strong> · ${r.tipoHab}<br><strong>👤</strong> ${r.nombre}<br><strong>📱</strong> ${r.celular || 'No registrado'}<br><strong>💰 Total:</strong> S/. ${r.monto.toFixed(2)}<br><strong>✅ Pagado:</strong> S/. ${(r.montoPagado || 0).toFixed(2)}<br><strong>⚠️ Saldo:</strong> S/. ${saldo.toFixed(2)}`;
-  const hoy = new Date();
-  document.getElementById('pagoFecha').value = hoy.toISOString().split('T')[0];
-  document.getElementById('pagoHora').value = hoy.toTimeString().slice(0,5);
+  document.getElementById('pagoFecha').value = obtenerFechaPeru();
+  document.getElementById('pagoHora').value = obtenerHoraPeru();
   document.getElementById('pagoMonto').value = saldo.toFixed(2);
   document.getElementById('pagoOperacion').value = '';
   actualizarResumenPago();
@@ -1063,15 +1117,18 @@ function calcularNoches(r) { if (!r.fechaSalida) return '-'; const l = new Date(
 function renderizar() {
   const cuerpo = document.getElementById('cuerpo');
   let lista = registros.filter(r => r.diaRegistro === fechaVistaActual);
-  if (filtroActual === 'Día' || filtroActual === 'Noche') lista = lista.filter(r => r.turno === filtroActual);
+  if (filtroActual === 'Día' || filtroActual === 'Noche' || filtroActual === 'Horas') lista = lista.filter(r => r.turno === filtroActual);
   if (filtroActual === 'ocupadas') lista = lista.filter(r => r.estado === 'Ocupada');
   if (filtroActual === 'limpieza') lista = lista.filter(r => r.estado === 'Limpieza');
   if (filtroActual === 'extendidas') lista = lista.filter(r => r.estado === 'Extendida');
   if (filtroActual === 'pendientes') lista = lista.filter(r => r.estadoPago !== 'Pagado');
   cuerpo.innerHTML = lista.map(r => {
     const badgePago = r.estadoPago === 'Pagado' ? '<span class="badge badge-pagado">✅ Pagado</span>' : r.estadoPago === 'Parcial' ? '<span class="badge badge-parcial">💰 Parcial</span>' : '<span class="badge badge-pendiente">⏳ Pendiente</span>';
+    const badgeTurno = r.turno === 'Horas' ? `<span class="badge badge-horas">🕐 ${r.cantidadHoras || '?'}h</span>` : `<span class="badge badge-${r.turno.toLowerCase()}">${r.turno}</span>`;
     const badgeEstado = r.estado === 'Extendida' ? '<span class="badge badge-extendida">➕ Extendida</span>' : '';
-    const claseFila = r.estadoPago !== 'Pagado' ? 'pendiente' : (r.estado === 'Extendida' ? 'extendida' : '');
+    const claseFila = r.estadoPago !== 'Pagado' ? 'pendiente' : (r.estado === 'Extendida' ? 'extendida' : (r.turno === 'Horas' ? 'horas' : ''));
+    const alquileresHoy = contarAlquileresHoy(r.habitacion);
+    const badgeRenta = alquileresHoy > 1 ? `<span class="badge badge-renta">🔄 Alquiler #${r.numeroAlquiler || 1}/${alquileresHoy}</span>` : '';
     const reporteLimp = r.reporteLimpieza ? `
       <div class="reporte-limpieza">
         <div class="titulo-rep">🧹 Reporte de Limpieza</div>
@@ -1079,13 +1136,14 @@ function renderizar() {
         <div class="item-rep">🛏️ Camas ocupadas: <strong>${r.reporteLimpieza.camas}</strong> ${r.reporteLimpieza.camas === '2' ? '<span class="badge badge-cama-doble">2 camas</span>' : ''}</div>
         ${r.reporteLimpieza.observacion ? `<div class="item-rep">📝 ${r.reporteLimpieza.observacion}</div>` : ''}
       </div>` : '';
-    return `<tr class="${r.turno === 'Día' ? 'dia' : 'noche'} ${r.estado === 'Ocupada' ? 'ocupada' : r.estado === 'Limpieza' ? 'limpieza' : 'desocupada'} ${claseFila}">
+    return `<tr class="${r.turno === 'Día' ? 'dia' : r.turno === 'Noche' ? 'noche' : 'horas'} ${r.estado === 'Ocupada' ? 'ocupada' : r.estado === 'Limpieza' ? 'limpieza' : 'desocupada'} ${claseFila}">
       <td><strong>${r.habitacion}</strong></td><td>${r.tipoHab}</td><td>${r.dni}</td><td>${r.nombre}</td><td>${r.celular || '-'}</td>
       <td>${formatFechaLarga(r.fechaLlegada, r.horaLlegada)}</td>
       <td>${r.fechaSalida ? formatFechaLarga(r.fechaSalida, r.horaSalida) : (r.estado === 'Extendida' ? badgeEstado : '<span class="badge badge-ocupada">🛏️</span>')}</td>
-      <td>${calcularNoches(r)}</td><td><strong>S/. ${r.monto.toFixed(2)}</strong></td><td>${badgePago}</td>
+      <td>${r.turno === 'Horas' ? (r.cantidadHoras || '?') + 'h' : calcularNoches(r)}</td>
+      <td><strong>S/. ${r.monto.toFixed(2)}</strong></td><td>${badgePago}</td>
       <td><span class="badge badge-${(r.metodo||'').toLowerCase()}">${r.metodo || '-'}</span></td>
-      <td>${r.operacion || '-'}</td><td><span class="badge badge-${r.turno.toLowerCase()}">${r.turno}</span></td><td>${r.observacion || '-'}</td>
+      <td>${r.operacion || '-'}</td><td>${badgeTurno}</td><td>${r.observacion || '-'}</td>
       <td class="acciones">
         ${r.estado === 'Ocupada' || r.estado === 'Extendida' ? `<button class="small extend-btn" onclick="abrirModalExtender(${r.id})" title="Extender estadía">➕</button><button class="small out-btn" onclick="abrirModalSalida(${r.id})" title="Salida">🚪</button>` : r.estado === 'Limpieza' ? `<button class="small warning" onclick="marcarLimpiezaLista(${r.id})">🧹</button>` : ''}
         ${r.estadoPago !== 'Pagado' ? `<button class="small pago-btn" onclick="abrirModalPago(${r.id})" title="Cobrar">💰</button>` : ''}
@@ -1100,7 +1158,8 @@ function renderizar() {
   const extendidas = lista.filter(r => r.estado === 'Extendida').length;
   const salidas = lista.filter(r => r.estado === 'Limpieza' || r.estado === 'Desocupada').length;
   const pendientes = lista.filter(r => r.estadoPago !== 'Pagado').length;
-  document.getElementById('contenidoResumen').innerHTML = `<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:15px;"><div><strong>🛏️ Registrados:</strong> ${lista.length}</div><div><strong>🟠 Ocupados:</strong> ${ocupadas}</div><div><strong>➕ Extendidos:</strong> ${extendidas}</div><div><strong>🚪 Salieron:</strong> ${salidas}</div><div><strong>⏳ Pendientes:</strong> ${pendientes}</div></div>`;
+  const porHoras = lista.filter(r => r.turno === 'Horas').length;
+  document.getElementById('contenidoResumen').innerHTML = `<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:15px;"><div><strong>🛏️ Registrados:</strong> ${lista.length}</div><div><strong>🟠 Ocupados:</strong> ${ocupadas}</div><div><strong>➕ Extendidos:</strong> ${extendidas}</div><div><strong>🕐 Por Horas:</strong> ${porHoras}</div><div><strong>🚪 Salieron:</strong> ${salidas}</div><div><strong>⏳ Pendientes:</strong> ${pendientes}</div></div>`;
 }
 
 function renderizarDeudas() {
@@ -1114,7 +1173,7 @@ function renderizarDeudas() {
 }
 
 function calcularCuadre() {
-  const d = new Date(fechaVistaActual); const ayer = new Date(d); ayer.setDate(ayer.getDate() - 1); const ayerStr = ayer.toISOString().split('T')[0];
+  const d = new Date(fechaVistaActual + 'T12:00:00'); const ayer = new Date(d); ayer.setDate(ayer.getDate() - 1); const ayerStr = ayer.toISOString().split('T')[0];
   const cierreAyer = cierres[ayerStr];
   const saldoManualHoy = saldosManuales[fechaVistaActual];
   const saldoInicial = saldoManualHoy !== undefined ? saldoManualHoy : (cierreAyer ? cierreAyer.efectivoCaja : 0);
@@ -1125,6 +1184,7 @@ function calcularCuadre() {
   const total = yape + tarjeta + efectivo;
   const registrosDia = registros.filter(r => r.diaRegistro === fechaVistaActual);
   const pendientes = registrosDia.filter(r => r.estadoPago !== 'Pagado').reduce((s,r) => s + (r.monto - (r.montoPagado || 0)), 0);
+  const ingresosHoras = registrosDia.filter(r => r.turno === 'Horas' && r.estadoPago === 'Pagado').reduce((s,r) => s + r.monto, 0);
   const gastosDia = gastos.filter(g => g.dia === fechaVistaActual); const totalGastos = gastosDia.reduce((s,g) => s+g.monto, 0);
   const efectivoCaja = saldoInicial + efectivo - totalGastos;
   document.getElementById('saldoInicial').textContent = 'S/. ' + saldoInicial.toFixed(2);
@@ -1132,6 +1192,7 @@ function calcularCuadre() {
   document.getElementById('totalTarjeta').textContent = 'S/. ' + tarjeta.toFixed(2);
   document.getElementById('totalEfectivo').textContent = 'S/. ' + efectivo.toFixed(2);
   document.getElementById('totalGeneral').textContent = 'S/. ' + total.toFixed(2);
+  document.getElementById('totalHoras').textContent = 'S/. ' + ingresosHoras.toFixed(2);
   document.getElementById('totalPendiente').textContent = 'S/. ' + pendientes.toFixed(2);
   document.getElementById('efectivoCaja').textContent = 'S/. ' + efectivoCaja.toFixed(2);
   document.getElementById('totalGastos').textContent = 'S/. ' + totalGastos.toFixed(2);
@@ -1170,7 +1231,7 @@ function renderizarGastos() {
 window.cerrarCaja = async function() {
   const cierreHoy = cierres[fechaVistaActual];
   if (cierreHoy && modoEdicion) {
-    const d = new Date(fechaVistaActual); const ayer = new Date(d); ayer.setDate(ayer.getDate() - 1); const ayerStr = ayer.toISOString().split('T')[0];
+    const d = new Date(fechaVistaActual + 'T12:00:00'); const ayer = new Date(d); ayer.setDate(ayer.getDate() - 1); const ayerStr = ayer.toISOString().split('T')[0];
     const cierreAyer = cierres[ayerStr]; const saldoManualHoy = saldosManuales[fechaVistaActual];
     const saldoInicial = saldoManualHoy !== undefined ? saldoManualHoy : (cierreAyer ? cierreAyer.efectivoCaja : 0);
     const pagosHoy = registros.filter(r => r.fechaPago === fechaVistaActual && r.metodo === 'Efectivo');
@@ -1186,9 +1247,9 @@ window.cerrarCaja = async function() {
     return;
   }
   if (cierreHoy) { if (!confirm('¿Reabrir caja?')) return; delete cierres[fechaVistaActual]; await eliminarDeFirebase('cierres', fechaVistaActual); calcularCuadre(); actualizarBotonReabrir(); alert('🔓 Caja reabierta.'); return; }
-  const hoy = new Date().toISOString().split('T')[0];
+  const hoy = obtenerFechaPeru(); // ✅ FECHA DE PERÚ
   if (fechaVistaActual > hoy) { alert('⚠️ No puede cerrar caja de día futuro.'); return; }
-  const d = new Date(fechaVistaActual); const ayer = new Date(d); ayer.setDate(ayer.getDate() - 1); const ayerStr = ayer.toISOString().split('T')[0];
+  const d = new Date(fechaVistaActual + 'T12:00:00'); const ayer = new Date(d); ayer.setDate(ayer.getDate() - 1); const ayerStr = ayer.toISOString().split('T')[0];
   const cierreAyer = cierres[ayerStr]; const saldoManualHoy = saldosManuales[fechaVistaActual];
   const saldoInicial = saldoManualHoy !== undefined ? saldoManualHoy : (cierreAyer ? cierreAyer.efectivoCaja : 0);
   const pagosHoy = registros.filter(r => r.fechaPago === fechaVistaActual && r.metodo === 'Efectivo');
@@ -1196,13 +1257,16 @@ window.cerrarCaja = async function() {
   const gastosDia = gastos.filter(g => g.dia === fechaVistaActual); const totalGastos = gastosDia.reduce((s,g) => s+g.monto, 0);
   const efectivoCaja = saldoInicial + efectivo - totalGastos;
   const pendientes = registros.filter(r => r.diaRegistro === fechaVistaActual && r.estadoPago !== 'Pagado').reduce((s,r) => s + (r.monto - (r.montoPagado || 0)), 0);
-  if (!confirm(`🔒 ¿Cerrar caja del ${fechaVistaActual}?\n\n📊 Resumen:\n• Saldo inicial: S/. ${saldoInicial.toFixed(2)}\n• Efectivo cobrado: S/. ${efectivo.toFixed(2)}\n• Gastos: S/. ${totalGastos.toFixed(2)}\n• ⚠️ Pendiente: S/. ${pendientes.toFixed(2)}\n\n💵 Efectivo en caja: S/. ${efectivoCaja.toFixed(2)}`)) return;
-  const cierre = { fecha: fechaVistaActual, saldoInicial, efectivoCobrado: efectivo, totalGastos, efectivoCaja, horaCierre: new Date().toLocaleString('es-PE'), pendientes };
+  const registrosDia = registros.filter(r => r.diaRegistro === fechaVistaActual);
+  const totalAlquileres = registrosDia.length;
+  const alquileresHoras = registrosDia.filter(r => r.turno === 'Horas').length;
+  if (!confirm(`🔒 ¿Cerrar caja del ${fechaVistaActual}?\n\n📊 Resumen:\n• Saldo inicial: S/. ${saldoInicial.toFixed(2)}\n• Efectivo cobrado: S/. ${efectivo.toFixed(2)}\n• Gastos: S/. ${totalGastos.toFixed(2)}\n• 🛏️ Total alquileres hoy: ${totalAlquileres}\n• 🕐 Alquileres por horas: ${alquileresHoras}\n• ⚠️ Pendiente: S/. ${pendientes.toFixed(2)}\n\n💵 Efectivo en caja: S/. ${efectivoCaja.toFixed(2)}`)) return;
+  const cierre = { fecha: fechaVistaActual, saldoInicial, efectivoCobrado: efectivo, totalGastos, efectivoCaja, horaCierre: new Date().toLocaleString('es-PE'), pendientes, totalAlquileres, alquileresHoras };
   cierres[fechaVistaActual] = cierre;
   await guardarEnFirebase('cierres', fechaVistaActual, cierre);
   calcularCuadre(); actualizarBotonReabrir();
-  alert(`✅ Caja cerrada.\n💵 Efectivo: S/. ${efectivoCaja.toFixed(2)}\n⚠️ Pendiente: S/. ${pendientes.toFixed(2)}`);
-}
+  alert(`✅ Caja cerrada.\n💵 Efectivo: S/. ${efectivoCaja.toFixed(2)}\n🛏️ Alquileres hoy: ${totalAlquileres}\n🕐 Por horas: ${alquileresHoras}\n⚠️ Pendiente: S/. ${pendientes.toFixed(2)}`);
+};
 
 // ==========================================
 // VISTA LIMPIEZA CON REPORTE
@@ -1225,13 +1289,15 @@ function renderizarLimpieza() {
   
   contenedor.innerHTML = habitacionesLimpieza.map(r => {
     const esExtendida = r.observacion && r.observacion.includes('EXTENDIDA');
+    const esHoras = r.turno === 'Horas';
+    const alquileresHoy = contarAlquileresHoy(r.habitacion);
     return `
       <div class="tarjeta-limpieza">
         <div class="info-limp">
-          <div class="hab-numero">🏨 Habitación ${r.habitacion}</div>
-          <div class="hab-tipo">${r.tipoHab} · ${r.dni ? 'DNI: ' + r.dni : ''}</div>
+          <div class="hab-numero">🏨 Habitación ${r.habitacion} ${alquileresHoy > 1 ? `<span style="font-size:14px; background:var(--rosa); color:white; padding:2px 8px; border-radius:10px; margin-left:10px;">🔄 Alquiler #${r.numeroAlquiler || 1}/${alquileresHoy}</span>` : ''}</div>
+          <div class="hab-tipo">${r.tipoHab} · ${r.dni ? 'DNI: ' + r.dni : ''} ${esHoras ? '· 🕐 Por Horas' : ''}</div>
           <div class="hab-huesped">👤 ${r.nombre} ${r.celular ? '· 📱 ' + r.celular : ''}</div>
-          ${esExtendida ? '<div class="hab-observacion">⚠️ Huésped se queda más días - necesita limpieza urgente</div>' : '<div class="hab-observacion">🚪 Huésped hizo check-out</div>'}
+          ${esExtendida ? '<div class="hab-observacion">⚠️ Huésped se queda más días - necesita limpieza urgente</div>' : esHoras ? '<div class="hab-observacion">🕐 Alquiler por horas finalizado - limpieza rápida para re-alquilar</div>' : '<div class="hab-observacion">🚪 Huésped hizo check-out</div>'}
         </div>
         <button class="limpio-btn" onclick="abrirReporteLimpieza(${r.id})">🧹 REPORTAR LIMPIEZA</button>
       </div>
@@ -1242,11 +1308,13 @@ function renderizarLimpieza() {
 window.abrirReporteLimpieza = function(id) {
   const r = registros.find(x => x.id === id); if (!r) return;
   idReporteLimpActual = id;
+  const alquileresHoy = contarAlquileresHoy(r.habitacion);
   document.getElementById('infoReporteLimp').innerHTML = `
     <strong>🏨 Habitación ${r.habitacion}</strong> · ${r.tipoHab}<br>
     <strong>👤 Huésped anterior:</strong> ${r.nombre}<br>
     <strong>📱 Celular:</strong> ${r.celular || 'No registrado'}<br>
-    <strong>📄 DNI:</strong> ${r.dni}
+    <strong>📄 DNI:</strong> ${r.dni}<br>
+    <strong>🔄 Alquiler:</strong> #${r.numeroAlquiler || 1} de ${alquileresHoy} hoy
   `;
   document.getElementById('estadoSabanas').value = 'Cambiadas';
   document.getElementById('camasOcupadas').value = '1';
@@ -1264,7 +1332,7 @@ function actualizarResumenLimpieza() {
     🛏️ Sábanas: <strong>${sabanas}</strong><br>
     🛏️🛏️ Camas ocupadas: <strong>${camas} cama(s)</strong><br>
     ${obs ? `📝 Observación: <strong>${obs}</strong><br>` : ''}
-    <br>✅ Al confirmar, la habitación quedará disponible para alquilar.
+    <br>✅ Al confirmar, la habitación quedará disponible para alquilar de nuevo.
   `;
 }
 
@@ -1283,14 +1351,14 @@ window.confirmarLimpieza = async function() {
     sabanas: sabanas,
     camas: camas,
     observacion: obs,
-    fechaLimpieza: new Date().toISOString().split('T')[0],
-    horaLimpieza: new Date().toTimeString().slice(0,5)
+    fechaLimpieza: obtenerFechaPeru(),
+    horaLimpieza: obtenerHoraPeru()
   };
   
   await guardarEnFirebase('registros', r.id, r);
   window.cerrarModalReporteLimp();
   renderizarLimpieza();
-  alert(`✅ Habitación ${r.habitacion} marcada como LIMPIA.\n\n📋 Reporte guardado:\n🛏️ Sábanas: ${sabanas}\n🛏️🛏️ Camas ocupadas: ${camas}\n📝 Observación: ${obs || 'Ninguna'}\n\nLa habitación ya está disponible para alquilar.`);
+  alert(`✅ Habitación ${r.habitacion} marcada como LIMPIA.\n\n📋 Reporte guardado:\n🛏️ Sábanas: ${sabanas}\n🛏️🛏️ Camas ocupadas: ${camas}\n📝 Observación: ${obs || 'Ninguna'}\n\n🔄 La habitación ya está disponible para alquilarse de nuevo hoy.`);
 };
 
 window.cerrarModalReporteLimp = function() { document.getElementById('modalReporteLimpieza').classList.remove('active'); idReporteLimpActual = null; };
@@ -1299,9 +1367,10 @@ function inicializarAdmin() {
   actualizarReloj();
   document.getElementById('fechaVista').value = fechaVistaActual;
   document.getElementById('fechaLlegada').value = fechaVistaActual;
-  document.getElementById('horaLlegada').value = new Date().toTimeString().slice(0,5);
+  document.getElementById('horaLlegada').value = obtenerHoraPeru();
   cargarSaldoManual();
   window.toggleFechaPago();
+  window.toggleCampoHoras();
   renderizarMapaHabitaciones();
   renderizar(); renderizarGastos(); calcularCuadre(); renderizarDeudas(); actualizarBotonReabrir();
 }
